@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   CAORA — Design tokens
+   Base: azul-abismo (ink) · Respiro: papel (paper) · Sinal: lima
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink: #0a1128;
+  --color-ink-2: #0f1a38;
+  --color-ink-3: #18254d;
+  --color-paper: #f3f1ea;
+  --color-paper-2: #e8e5da;
+  --color-lime: #c8f43c;
+  --color-lime-dim: #a9d220;
+  --color-sky: #8db6ff;
+  --color-coral: #ff8f66;
+  --color-sand: #e6d3a3;
+  --color-mist: #98a1b8; /* texto secundário sobre ink */
+  --color-slate: #555d73; /* texto secundário sobre paper */
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-rise: rise 1.1s var(--ease-out-expo) both;
+  --animate-fade: fade 1.2s var(--ease-out-expo) both;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes rise {
+    from { transform: translate3d(0, 105%, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translate3d(0, 12px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  :target,
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-paper :focus-visible {
+    outline-color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Rótulo técnico em monoespaçada usado em toda a identidade */
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    font-variation-settings: "wdth" 100;
+  }
+
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Grade técnica sutil */
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .bg-grid-light {
+    background-image:
+      linear-gradient(to right, rgb(10 17 40 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 17 40 / 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Linhas do headline do hero — máscara para a animação de subida */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+  .line-mask > span {
+    display: block;
+    animation: var(--animate-rise);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
