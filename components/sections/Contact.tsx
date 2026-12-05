@@ -1,0 +1,78 @@
+import { ArrowUpRight } from "lucide-react";
+import { getEmailHref, getWhatsAppHref, siteConfig } from "@/config/site";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { Reveal } from "@/components/ui/Reveal";
+import { ContactForm } from "./ContactForm";
+
+export function Contact() {
+  const wa = getWhatsAppHref();
+  const mail = getEmailHref();
+  const channels = [
+    wa && { label: "WhatsApp", value: "Conversar agora", href: wa, external: true },
+    mail && { label: "E-mail", value: siteConfig.contact.email, href: mail, external: false },
+  ].filter(Boolean) as { label: string; value: string; href: string; external: boolean }[];
+
+  return (
+    <section id="contato" aria-labelledby="contato-title" className="bg-ink">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <SectionLabel index="07">Contato</SectionLabel>
+            <Reveal>
+              <h2 id="contato-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
+                Conte o que você <span className="serif-accent text-lime">precisa.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-6 max-w-[42ch] leading-relaxed text-mist">
+                Não precisa chegar com um escopo pronto. Descreva o desafio, a ideia ou o processo que
+                incomoda — a partir daí, entendemos juntos o melhor caminho.
+              </p>
+            </Reveal>
+
+            <ol className="mt-12 space-y-5">
+              {[
+                "Lemos sua mensagem com atenção.",
+                "Respondemos para entender melhor o contexto.",
+                "Conversamos sobre caminhos possíveis — sem compromisso.",
+              ].map((t, i) => (
+                <li key={t} className="flex gap-4 text-paper/85">
+                  <span className="label-mono pt-1 text-lime">0{i + 1}</span>
+                  {t}
+                </li>
+              ))}
+            </ol>
+
+            {channels.length > 0 && (
+              <ul className="mt-12">
+                {channels.map((c) => (
+                  <li key={c.label} className="border-t border-white/12 last:border-b">
+                    <a
+                      href={c.href}
+                      {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="group flex items-center justify-between py-5"
+                    >
+                      <span>
+                        <span className="label-mono block text-mist">{c.label}</span>
+                        <span className="mt-1 block font-display text-[1.4rem] font-medium tracking-[-0.02em] text-paper">
+                          {c.value}
+                        </span>
+                      </span>
+                      <ArrowUpRight aria-hidden className="size-6 text-mist transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-lime" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div id="formulario" className="scroll-mt-28 lg:col-span-6 lg:col-start-7">
+            <div className="relative rounded-[4px] bg-ink-2 p-6 ring-1 ring-white/10 sm:p-10">
+              <ContactForm fallbackChannels={channels.length > 0} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
