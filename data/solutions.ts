@@ -9,7 +9,7 @@ export type Pillar = {
   description: string;
   services: string[];
   /** Cor de identidade do serviço (token CSS definido em globals.css). */
-  tone: "lime" | "sky" | "sand";
+  tone: "lime" | "lilac" | "sand";
 };
 
 /** Os três serviços da Caora, para qualquer negócio que atende pessoas. */
@@ -46,7 +46,7 @@ export const pillars: Pillar[] = [
       "Integração com agenda e sistemas",
       "Automações de rotina",
     ],
-    tone: "sky",
+    tone: "lilac",
   },
   {
     id: "lgpd",

@@ -12,8 +12,8 @@ import { useEffect, useRef } from "react";
 
 type P = { x: number; base: number; phase: number; freq: number; amp: number; speed: number; r: number };
 
-const LIME = "200, 244, 60";
-const MIST = "152, 161, 184";
+const LIME = "215, 242, 107";
+const MIST = "171, 160, 196";
 
 function smoothstep(a: number, b: number, x: number) {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));

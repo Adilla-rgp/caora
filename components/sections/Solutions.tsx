@@ -12,7 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const toneVar: Record<Pillar["tone"], string> = {
   lime: "var(--color-lime)",
-  sky: "var(--color-sky)",
+  lilac: "var(--color-lilac)",
   sand: "var(--color-sand)",
 };
 
