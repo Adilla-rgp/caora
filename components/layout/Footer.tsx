@@ -72,7 +72,7 @@ export async function Footer() {
 
         <div className="label-mono mt-16 flex flex-col gap-3 border-t border-white/10 py-6 text-mist sm:flex-row sm:justify-between">
           <p>© {year} Caora. Todos os direitos reservados.</p>
-          <p>Tecnologia com propósito.</p>
+          <p>{siteConfig.tagline}</p>
         </div>
       </div>
 

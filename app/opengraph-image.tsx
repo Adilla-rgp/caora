@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Caora — Transformamos desafios em soluções digitais.";
+export const alt = "Caora — Bonito por fora. Sólido por dentro.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -39,13 +39,11 @@ export default function OpengraphImage() {
           <div style={{ width: 12, height: 12, background: "#c8f43c", marginLeft: 4, marginBottom: 12 }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 84, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
-          <span>Transformamos desafios</span>
-          <span style={{ display: "flex" }}>
-            em&nbsp;<span style={{ color: "#c8f43c" }}>soluções digitais.</span>
-          </span>
+          <span>Bonito por fora.</span>
+          <span style={{ color: "#c8f43c" }}>Sólido por dentro.</span>
         </div>
         <div style={{ display: "flex", fontSize: 22, color: "#98a1b8", letterSpacing: 2, textTransform: "uppercase" }}>
-          Software · Automação · IA · Experiências web
+          Sites · IA no WhatsApp · LGPD
         </div>
       </div>
     ),

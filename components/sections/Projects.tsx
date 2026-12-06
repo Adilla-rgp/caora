@@ -17,14 +17,14 @@ export function Projects() {
             </SectionLabel>
             <Reveal>
               <h2 id="projetos-title" className="display mt-8 text-[clamp(2.4rem,6.4vw,6rem)]">
-                Projetos que transformam ideias em <span className="serif-accent text-slate">realidade.</span>
+                Trabalho técnico, <span className="serif-accent text-slate">em produção.</span>
               </h2>
             </Reveal>
           </div>
           <Reveal className="md:col-span-3" delay={0.1}>
             <p className="leading-relaxed text-slate">
-              Produtos digitais em que a Caora atuou — com a participação de cada equipe indicada em
-              cada projeto.
+              Produtos de IA e de saúde em que a Caora atuou, com a participação indicada em cada
+              projeto.
             </p>
           </Reveal>
         </div>
@@ -53,7 +53,7 @@ export function Projects() {
             <div className="md:col-span-8">
               <p className="label-mono text-slate">Próximos projetos</p>
               <p className="mt-4 font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.03em] md:text-[2.4rem]">
-                Sistemas de gestão, automações, dashboards, plataformas sob medida.{" "}
+                Sites, recepção com IA no WhatsApp, adequação à LGPD.{" "}
                 <span className="serif-accent font-normal text-slate">O próximo case pode ser o seu.</span>
               </p>
             </div>

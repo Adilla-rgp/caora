@@ -1,70 +1,65 @@
 export const principles = [
   {
-    title: "Entendimento do contexto",
-    text: "Antes de sugerir qualquer ferramenta, entendemos como o negócio opera, quem vai usar a solução e o que hoje trava o trabalho.",
+    title: "Problema antes da ferramenta",
+    text: "Primeiro entendemos como o negócio atende hoje e onde perde cliente, tempo ou dados. Só depois escolhemos o que construir.",
   },
   {
-    title: "Soluções personalizadas",
-    text: "Construímos o que o seu contexto pede, não o que já estava pronto para ser vendido.",
+    title: "Bonito e sólido, no mesmo projeto",
+    text: "Cuidado visual para quem usa e engenharia para quem mantém: rápido, acessível, seguro e fácil de evoluir.",
   },
   {
-    title: "Necessidades reais em primeiro lugar",
-    text: "Cada funcionalidade entra no escopo porque resolve algo concreto — não porque parece impressionante.",
+    title: "Preço e prazo combinados antes",
+    text: "Escopo, prazo e valor ficam por escrito antes de começar. Sem hora extra surpresa nem projeto que não termina.",
   },
   {
-    title: "Tecnologia integrada à operação",
-    text: "A solução precisa conversar com as pessoas, os processos e os sistemas que já existem.",
-  },
-  {
-    title: "Acompanhamento e evolução",
-    text: "A entrega é um ponto de partida. Acompanhamos o uso e ajustamos o que for preciso para a solução continuar útil.",
+    title: "Resultado que se mede",
+    text: "Definimos no início o que deve melhorar, como contatos, agendamentos ou faltas, e acompanhamos depois da entrega.",
   },
 ];
 
 export const processSteps = [
   {
     index: "01",
-    title: "Entendimento",
-    text: "Conhecemos o negócio, identificamos desafios e entendemos o que realmente precisa ser resolvido.",
+    title: "Diagnóstico",
+    text: "Conversamos com quem atende, olhamos o que já existe e definimos o que precisa mudar e o que vamos medir.",
   },
   {
     index: "02",
-    title: "Planejamento",
-    text: "Definimos escopo, funcionalidades, prioridades e a melhor abordagem tecnológica.",
+    title: "Proposta fechada",
+    text: "Escopo, prazo e preço fixos, por escrito. Você sabe quanto paga e quando recebe antes de começar.",
   },
   {
     index: "03",
-    title: "Desenvolvimento",
-    text: "Construímos, testamos e refinamos a solução com atenção à qualidade e à experiência de uso.",
+    title: "Construção",
+    text: "Design e código com entregas parciais para você ver, testar e aprovar ao longo do caminho.",
   },
   {
     index: "04",
-    title: "Evolução",
-    text: "Acompanhamos a solução após a entrega e identificamos oportunidades de melhoria e expansão.",
+    title: "Medir e evoluir",
+    text: "Depois do lançamento, acompanhamos os números combinados e ajustamos o que for preciso.",
   },
 ];
 
-/** Fatos sobre o momento atual da empresa — sem números inventados. */
+/** Fatos sobre o momento atual do estúdio — sem números inventados. */
 export const aboutFacts = [
   {
     label: "Momento",
-    text: "Empresa em fase inicial, com atenção direta a cada projeto e cliente.",
+    text: "Estúdio novo, com atenção direta a cada cliente.",
   },
   {
-    label: "Atuação",
-    text: "Projetos para empresas, instituições e organizações de diferentes segmentos.",
+    label: "Base",
+    text: "São Luís (MA), atendendo negócios de todo o Brasil.",
   },
   {
-    label: "Parcerias",
-    text: "Identidade visual, branding, comunicação e marketing são realizados com parceiros especializados.",
+    label: "Foco",
+    text: "Negócios que atendem pessoas, com especialidade em clínicas e consultórios.",
   },
 ];
 
 export const projectTypes = [
-  "Site ou landing page",
-  "Sistema ou plataforma web",
-  "Aplicativo mobile",
-  "Automação ou IA",
-  "Dashboard ou dados",
+  "Site",
+  "Atendimento com IA no WhatsApp",
+  "LGPD",
+  "Sou de uma clínica",
   "Ainda não sei",
 ];

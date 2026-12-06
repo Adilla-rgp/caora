@@ -12,12 +12,12 @@ export const siteConfig = {
   /** URL pública definitiva (sem barra no final). Usada em SEO, sitemap e Open Graph. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://caora.com.br",
   locale: "pt_BR",
-  title: "Caora — Soluções digitais e tecnologia",
+  title: "Caora — Sites, IA no WhatsApp e LGPD para negócios",
   description:
-    "A Caora desenvolve sites, sistemas web, aplicativos, automações e soluções com inteligência artificial para transformar desafios de negócio em produtos digitais que funcionam.",
-  tagline: "Tecnologia com propósito. Soluções pensadas para funcionar, crescer e gerar valor.",
+    "Estúdio técnico de São Luís: sites que trazem cliente, atendimento com IA no WhatsApp e LGPD na prática. Especialidade em clínicas e consultórios.",
+  tagline: "Bonito por fora. Sólido por dentro.",
   shortDescription:
-    "Empresa de tecnologia e soluções digitais. Transformamos desafios de negócio em experiências, sistemas e produtos digitais.",
+    "Estúdio técnico com bom gosto. Sites, atendimento com IA no WhatsApp e LGPD para negócios que atendem pessoas, com especialidade em saúde.",
 
   contact: {
     /** E-mail comercial público. Ex.: "contato@caora.com.br" */
@@ -27,6 +27,8 @@ export const siteConfig = {
       number: "",
       /** Mensagem inicial sugerida ao abrir a conversa. */
       message: "Olá, Caora! Gostaria de conversar sobre um projeto.",
+      /** Mensagem usada nos CTAs da página /saude. */
+      clinicMessage: "Olá! Tenho uma clínica e quero saber da recepção com IA.",
     },
   },
 
@@ -39,7 +41,7 @@ export const siteConfig = {
 
   nav: [
     { label: "Início", href: "/#inicio" },
-    { label: "Soluções", href: "/#solucoes" },
+    { label: "Serviços", href: "/#solucoes" },
     { label: "Projetos", href: "/#projetos" },
     { label: "Sobre", href: "/#sobre" },
     { label: "Contato", href: "/#contato" },
@@ -61,12 +63,20 @@ export function getEmailHref(): string | null {
   return email ? `mailto:${email}` : null;
 }
 
+export type PrimaryContact = {
+  href: string;
+  external: boolean;
+  /** Rótulo do botão: só promete WhatsApp quando o número existe. */
+  label: string;
+  isWhatsApp: boolean;
+};
+
 /**
  * Destino do CTA principal: WhatsApp quando configurado; caso contrário,
- * o formulário de contato.
+ * o formulário de contato (com um rótulo que não menciona WhatsApp).
  */
-export function getPrimaryContactHref(): { href: string; external: boolean } {
-  const wa = getWhatsAppHref();
-  if (wa) return { href: wa, external: true };
-  return { href: "/#formulario", external: false };
+export function getPrimaryContact(message?: string): PrimaryContact {
+  const wa = getWhatsAppHref(message);
+  if (wa) return { href: wa, external: true, label: "Falar no WhatsApp", isWhatsApp: true };
+  return { href: "/#formulario", external: false, label: "Fale com a Caora", isWhatsApp: false };
 }

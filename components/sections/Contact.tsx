@@ -25,8 +25,8 @@ export function Contact() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 max-w-[42ch] leading-relaxed text-mist">
-                Não precisa chegar com um escopo pronto. Descreva o desafio, a ideia ou o processo que
-                incomoda — a partir daí, entendemos juntos o melhor caminho.
+                Não precisa chegar com um escopo pronto. Conte o que incomoda no atendimento, no site
+                ou no cuidado com os dados. A partir daí, propomos um caminho com prazo e preço.
               </p>
             </Reveal>
 
@@ -34,7 +34,7 @@ export function Contact() {
               {[
                 "Lemos sua mensagem com atenção.",
                 "Respondemos para entender melhor o contexto.",
-                "Conversamos sobre caminhos possíveis — sem compromisso.",
+                "Enviamos uma proposta com escopo, prazo e preço fechados.",
               ].map((t, i) => (
                 <li key={t} className="flex gap-4 text-paper/85">
                   <span className="label-mono pt-1 text-lime">0{i + 1}</span>

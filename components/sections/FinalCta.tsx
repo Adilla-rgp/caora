@@ -1,9 +1,9 @@
-import { getPrimaryContactHref } from "@/config/site";
+import { getPrimaryContact } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function FinalCta() {
-  const cta = getPrimaryContactHref();
+  const cta = getPrimaryContact();
   return (
     <section aria-labelledby="cta-title" className="on-paper relative overflow-hidden bg-lime text-ink">
       {/* Trilhos: o mesmo vocabulário gráfico do hero, agora organizado */}
@@ -23,12 +23,13 @@ export function FinalCta() {
         <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
           <Reveal className="md:col-span-6" delay={0.1}>
             <p className="max-w-[40ch] text-[1.15rem] leading-relaxed md:text-[1.3rem]">
-              Tem um desafio, uma ideia ou um processo que poderia funcionar melhor? Vamos conversar.
+              Conte como o seu negócio atende hoje. Em uma conversa curta, dizemos o que dá para
+              melhorar, em quanto tempo e por quanto.
             </p>
           </Reveal>
           <Reveal className="md:col-span-6 md:flex md:justify-end" delay={0.15}>
             <ButtonLink href={cta.href} external={cta.external} variant="ink" className="px-8 py-5 text-[1.05rem]">
-              Fale com a Caora
+              {cta.label}
             </ButtonLink>
           </Reveal>
         </div>

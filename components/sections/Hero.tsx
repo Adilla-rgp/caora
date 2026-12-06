@@ -1,9 +1,10 @@
-import { getPrimaryContactHref } from "@/config/site";
+import Link from "next/link";
+import { getPrimaryContact } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroField } from "./HeroField";
 
 export function Hero() {
-  const cta = getPrimaryContactHref();
+  const cta = getPrimaryContact();
 
   return (
     <section
@@ -22,9 +23,9 @@ export function Hero() {
         <div className="label-mono flex animate-fade items-center justify-between text-mist [animation-delay:600ms]">
           <span className="flex items-center gap-2">
             <span aria-hidden className="size-1.5 bg-lime" />
-            Tecnologia & soluções digitais
+            Estúdio técnico · São Luís
           </span>
-          <span className="hidden sm:inline">Software · Automação · IA · Experiências web</span>
+          <span className="hidden sm:inline">Sites · IA no WhatsApp · LGPD</span>
         </div>
 
         {/* Headline */}
@@ -34,16 +35,12 @@ export function Hero() {
             className="display max-w-[16ch] text-[clamp(2.3rem,11.8vw,4.5rem)] md:text-[clamp(4.5rem,9.4vw,9.25rem)] text-paper"
           >
             <span className="line-mask">
-              <span style={{ animationDelay: "80ms" }}>Transformamos</span>
+              <span style={{ animationDelay: "80ms" }}>Bonito por fora.</span>
             </span>
             <span className="line-mask">
               <span style={{ animationDelay: "180ms" }}>
-                desafios em{" "}
-                <span className="serif-accent text-lime">soluções</span>
+                <span className="serif-accent text-lime">Sólido</span> por dentro.
               </span>
-            </span>
-            <span className="line-mask">
-              <span style={{ animationDelay: "280ms" }}>digitais.</span>
             </span>
           </h1>
         </div>
@@ -51,16 +48,22 @@ export function Hero() {
         {/* Base do hero */}
         <div className="grid animate-fade gap-8 [animation-delay:700ms] md:grid-cols-12 md:items-end">
           <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-mist md:col-span-6 md:text-[1.15rem] lg:col-span-5">
-            Desenvolvemos experiências, sistemas e tecnologias que ajudam negócios a evoluir,
-            simplificar processos e criar novas possibilidades.
+            Sites, atendimento com IA no WhatsApp e LGPD para negócios que atendem pessoas.{" "}
+            <span className="text-paper">Começando pela saúde.</span>
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row md:col-span-6 md:justify-end lg:col-span-7">
+          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center md:col-span-6 md:justify-end lg:col-span-7">
             <ButtonLink href={cta.href} external={cta.external}>
-              Vamos conversar sobre seu projeto
+              {cta.label}
             </ButtonLink>
-            <ButtonLink href="/#solucoes" variant="ghost" icon={false}>
-              Conheça nossas soluções
-            </ButtonLink>
+            <Link
+              href="/saude"
+              className="group inline-flex items-center gap-2 py-2 text-[0.95rem] font-medium text-paper underline decoration-white/30 underline-offset-[6px] transition-colors duration-300 hover:text-lime hover:decoration-lime"
+            >
+              Sou de uma clínica
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
           </div>
         </div>
 

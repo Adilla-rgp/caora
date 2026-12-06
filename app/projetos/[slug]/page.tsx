@@ -122,9 +122,11 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
               </div>
             </Block>
           )}
-          <Block label="Créditos">
-            <p className="leading-relaxed text-slate">{project.credits}</p>
-          </Block>
+          {project.credits && (
+            <Block label="Créditos">
+              <p className="leading-relaxed text-slate">{project.credits}</p>
+            </Block>
+          )}
 
           {/* Próximo projeto + CTA */}
           <div className="mt-10 grid gap-10 border-t border-ink/15 pt-14 md:grid-cols-2">

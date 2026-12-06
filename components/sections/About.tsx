@@ -10,21 +10,21 @@ export function About() {
         <SectionLabel index="06">Sobre a Caora</SectionLabel>
         <Reveal>
           <h2 id="sobre-title" className="display mt-8 max-w-[20ch] text-[clamp(2.3rem,5.6vw,5.2rem)] text-paper">
-            Uma empresa construída para transformar{" "}
-            <span className="serif-accent text-lime">possibilidades</span> em realidade.
+            Um estúdio técnico com <span className="serif-accent text-lime">bom gosto</span>, de São Luís
+            para o Brasil.
           </h2>
         </Reveal>
 
         <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12 lg:gap-10">
           <Reveal className="space-y-6 text-[1.1rem] leading-relaxed text-paper/85 lg:col-span-6 md:text-[1.22rem]">
             <p>
-              A Caora nasceu da vontade de aproximar tecnologia e necessidades reais. Acreditamos que
-              boas soluções não precisam ser complicadas: precisam ser bem pensadas, bem
-              desenvolvidas e capazes de gerar valor.
+              A Caora faz poucas coisas e faz direito: sites que trazem cliente, atendimento com IA
+              no WhatsApp e LGPD aplicada no dia a dia. Cada projeto passa pelo mesmo cuidado de
+              design e de engenharia.
             </p>
             <p className="text-mist">
-              Atuamos no desenvolvimento de experiências, sistemas e produtos digitais, combinando
-              conhecimento técnico, criatividade e visão de negócio.
+              Somos pequenos de propósito. Quem conversa com você no diagnóstico é quem desenha,
+              escreve o código e acompanha os números depois da entrega.
             </p>
           </Reveal>
 
