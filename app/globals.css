@@ -2,21 +2,23 @@
 
 /* ─────────────────────────────────────────────────────────────
    CAORA — Design tokens
-   Base: azul-abismo (ink) · Respiro: papel (paper) · Sinal: lima
+   Base: ameixa (ink) · Respiro: creme (paper) · Sinal: lima
+   Contraste (WCAG): mist sobre ink 7,3:1 · sobre ink-2 6,6:1
+                     slate sobre paper 6,7:1 · sobre paper-2 6,0:1
    ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-ink: #0a1128;
-  --color-ink-2: #0f1a38;
-  --color-ink-3: #18254d;
-  --color-paper: #f3f1ea;
-  --color-paper-2: #e8e5da;
-  --color-lime: #c8f43c;
-  --color-lime-dim: #a9d220;
-  --color-sky: #8db6ff;
+  --color-ink: #1e0f33; /* Ameixa */
+  --color-ink-2: #28164a;
+  --color-ink-3: #5b2a86; /* Roxo */
+  --color-paper: #f6f1e9; /* Creme */
+  --color-paper-2: #ece5d8;
+  --color-lime: #d7f26b; /* Lima */
+  --color-lime-dim: #bcd94a;
+  --color-lilac: #c9b8f0; /* Lilás */
   --color-coral: #ff8f66;
   --color-sand: #e6d3a3;
-  --color-mist: #98a1b8; /* texto secundário sobre ink */
-  --color-slate: #555d73; /* texto secundário sobre paper */
+  --color-mist: #aba0c4; /* texto secundário sobre ink */
+  --color-slate: #5a4f6e; /* texto secundário sobre paper */
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
@@ -112,8 +114,8 @@
   }
   .bg-grid-light {
     background-image:
-      linear-gradient(to right, rgb(10 17 40 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(10 17 40 / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgb(30 15 51 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(30 15 51 / 0.06) 1px, transparent 1px);
     background-size: 72px 72px;
   }
 

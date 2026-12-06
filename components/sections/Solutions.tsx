@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { Plus } from "lucide-react";
-import { capabilities, pillars, type Pillar } from "@/data/solutions";
+import { capabilities, onRequest, pillars, type Pillar } from "@/data/solutions";
 import { PillarGlyph } from "@/components/graphics/PillarGlyph";
 import { Marquee } from "@/components/ui/Marquee";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -12,8 +12,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const toneVar: Record<Pillar["tone"], string> = {
   lime: "var(--color-lime)",
-  sky: "var(--color-sky)",
-  coral: "var(--color-coral)",
+  lilac: "var(--color-lilac)",
   sand: "var(--color-sand)",
 };
 
@@ -34,23 +33,24 @@ export function Solutions() {
   const [active, setActive] = useState(0);
   const uid = useId();
   const current = pillars[active];
+  const total = String(pillars.length).padStart(2, "0");
 
   return (
     <section id="solucoes" aria-labelledby="solucoes-title" className="relative overflow-hidden bg-ink">
       <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
-            <SectionLabel index="02">Soluções</SectionLabel>
+            <SectionLabel index="02">Serviços</SectionLabel>
             <Reveal>
               <h2 id="solucoes-title" className="display mt-8 text-[clamp(2.8rem,8vw,7.5rem)] text-paper">
-                Da ideia à <span className="serif-accent text-lime">solução.</span>
+                Três serviços. <span className="serif-accent text-lime">Um cuidado.</span>
               </h2>
             </Reveal>
           </div>
           <Reveal className="md:col-span-4" delay={0.1}>
             <p className="max-w-[36ch] leading-relaxed text-mist">
-              Quatro frentes de atuação que se complementam — do primeiro contato digital até
-              sistemas que sustentam a operação.
+              Para qualquer negócio que atende pessoas: ser encontrado, responder na hora e cuidar
+              bem dos dados de quem confia em você.
             </p>
           </Reveal>
         </div>
@@ -143,7 +143,7 @@ export function Solutions() {
                 >
                   <div className="flex items-start justify-between gap-6">
                     <p className="label-mono" style={{ color: toneVar[current.tone] }}>
-                      Pilar {current.index} / 04
+                      Serviço {current.index} / {total}
                     </p>
                     <PillarGlyph id={current.id} className="size-40 shrink-0 text-paper/80 xl:size-48" />
                   </div>
@@ -161,8 +161,7 @@ export function Solutions() {
         </div>
 
         <p className="mt-14 max-w-[60ch] text-[0.95rem] leading-relaxed text-mist">
-          <span className="text-paper">Identidade visual, branding, comunicação e marketing</span> — quando o
-          projeto pede, trabalhamos com parceiros especializados.
+          {onRequest}: projetos sob consulta.
         </p>
       </div>
 

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/f
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
@@ -23,15 +24,16 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "desenvolvimento de software",
-    "sistemas web",
-    "aplicativos mobile",
-    "sites institucionais",
-    "automação de processos",
-    "inteligência artificial",
-    "dashboards",
-    "integrações",
-    "soluções digitais",
+    "criação de sites",
+    "landing page",
+    "agendamento online",
+    "atendimento com IA no WhatsApp",
+    "secretária virtual WhatsApp",
+    "chatbot para WhatsApp",
+    "adequação à LGPD",
+    "LGPD para clínicas",
+    "site para clínica",
+    "São Luís",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1128",
+  themeColor: "#1e0f33",
   colorScheme: "dark light",
 };
 
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main id="conteudo">{children}</main>
           <Footer />
+          <WhatsAppFloat />
         </MotionProvider>
       </body>
     </html>

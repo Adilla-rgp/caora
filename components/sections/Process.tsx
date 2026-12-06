@@ -19,8 +19,8 @@ export function Process() {
           Processo
         </SectionLabel>
         <Reveal>
-          <h2 id="processo-title" className="display mt-8 max-w-[14ch] text-[clamp(2.4rem,6vw,5.6rem)]">
-            Como transformamos ideias em <span className="serif-accent text-slate">soluções.</span>
+          <h2 id="processo-title" className="display mt-8 max-w-[16ch] text-[clamp(2.4rem,6vw,5.6rem)]">
+            Prazo fechado, preço fechado, <span className="serif-accent text-slate">resultado medido.</span>
           </h2>
         </Reveal>
 

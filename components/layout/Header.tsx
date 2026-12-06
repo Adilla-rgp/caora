@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { getPrimaryContactHref, siteConfig } from "@/config/site";
+import { getPrimaryContact, siteConfig } from "@/config/site";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 export function Header() {
@@ -12,7 +13,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>("");
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const cta = getPrimaryContactHref();
+  const pathname = usePathname();
+  const cta = getPrimaryContact();
 
   // Aparência do header ao rolar
   useEffect(() => {
@@ -24,7 +26,7 @@ export function Header() {
 
   // Seção ativa (apenas na home)
   useEffect(() => {
-    const ids = siteConfig.nav.map((n) => n.href.split("#")[1]);
+    const ids = siteConfig.nav.map((n) => n.href.split("#")[1]).filter(Boolean);
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length) return;
     const inView = new Set<string>();
@@ -37,7 +39,7 @@ export function Header() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [pathname]);
 
   // Menu mobile: trava scroll e fecha com Esc
   useEffect(() => {
@@ -74,7 +76,7 @@ export function Header() {
           <ul className="flex items-center gap-1">
             {siteConfig.nav.map((item) => {
               const id = item.href.split("#")[1];
-              const isActive = active === id;
+              const isActive = id ? pathname === "/" && active === id : pathname === item.href;
               return (
                 <li key={item.href}>
                   <a
@@ -104,7 +106,7 @@ export function Header() {
             {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="hidden rounded-full bg-lime px-5 py-2.5 text-[0.88rem] font-medium text-ink transition-colors duration-300 hover:bg-paper sm:inline-flex"
           >
-            Iniciar projeto
+            {cta.label}
           </a>
           <button
             ref={toggleRef}
@@ -171,9 +173,9 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className="flex w-full items-center justify-center rounded-full bg-lime px-6 py-4 font-medium text-ink"
               >
-                Iniciar projeto
+                {cta.label}
               </a>
-              <p className="label-mono text-center text-mist">Soluções digitais · Tecnologia</p>
+              <p className="label-mono text-center text-mist">Sites · IA no WhatsApp · LGPD</p>
             </m.div>
           </m.div>
         )}

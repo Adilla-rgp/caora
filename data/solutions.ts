@@ -1,81 +1,67 @@
-export type PillarId = "presenca" | "software" | "automacao" | "consultoria";
+export type PillarId = "sites" | "whatsapp" | "lgpd";
 
 export type Pillar = {
   id: PillarId;
   index: string;
   title: string;
-  /** Linha curta exibida na lista de pilares. */
+  /** Linha curta exibida na lista de serviços. */
   kicker: string;
   description: string;
   services: string[];
-  /** Cor de identidade do pilar (token CSS definido em globals.css). */
-  tone: "lime" | "sky" | "coral" | "sand";
+  /** Cor de identidade do serviço (token CSS definido em globals.css). */
+  tone: "lime" | "lilac" | "sand";
 };
 
+/** Os três serviços da Caora, para qualquer negócio que atende pessoas. */
 export const pillars: Pillar[] = [
   {
-    id: "presenca",
+    id: "sites",
     index: "01",
-    title: "Presença Digital",
-    kicker: "Sites, portais e interfaces",
+    title: "Sites que trazem cliente",
+    kicker: "Site, landing page, agendamento online",
     description:
-      "Criamos experiências digitais que fortalecem a presença de marcas e organizações no ambiente online.",
+      "Sites rápidos, bonitos e fáceis de encontrar, feitos para transformar visita em contato: uma mensagem no WhatsApp, um pedido de orçamento ou um horário marcado.",
     services: [
-      "Sites institucionais",
-      "Landing pages",
-      "Portais",
-      "Experiências web",
-      "Interfaces e UX/UI",
+      "Site institucional",
+      "Landing page para campanhas",
+      "Agendamento online",
+      "SEO técnico e velocidade",
+      "Botão de WhatsApp e formulários",
+      "Hospedagem, domínio e manutenção",
     ],
     tone: "lime",
   },
   {
-    id: "software",
+    id: "whatsapp",
     index: "02",
-    title: "Desenvolvimento de Software",
-    kicker: "Sistemas, plataformas e apps",
+    title: "Atendimento com IA no WhatsApp",
+    kicker: "Recepção, agenda e lembretes",
     description:
-      "Desenvolvemos ferramentas e plataformas personalizadas para atender necessidades específicas de cada negócio.",
+      "Uma recepção que responde na hora, a qualquer horário: tira dúvidas, agenda, confirma e lembra consultas, e passa a conversa para uma pessoa quando precisa.",
     services: [
-      "Sistemas web",
-      "Aplicativos mobile",
-      "Plataformas digitais",
-      "Sistemas de gestão",
-      "Portais e áreas restritas",
-      "Software sob medida",
+      "Respostas 24 horas",
+      "Agendamento e remarcação",
+      "Lembretes e confirmações",
+      "Passagem para atendimento humano",
+      "Integração com agenda e sistemas",
+      "Automações de rotina",
     ],
-    tone: "sky",
+    tone: "lilac",
   },
   {
-    id: "automacao",
+    id: "lgpd",
     index: "03",
-    title: "Automação e Inteligência",
-    kicker: "Dados, integrações e IA",
+    title: "LGPD na prática",
+    kicker: "Diagnóstico, adequação, manutenção",
     description:
-      "Conectamos tecnologias e dados para simplificar operações, reduzir tarefas manuais e melhorar processos.",
+      "Proteção de dados feita no sistema e na operação, não só no papel: descobrimos onde estão os dados, corrigimos o que expõe e mantemos tudo em dia.",
     services: [
-      "Automação de processos",
-      "Integrações entre sistemas",
-      "Inteligência artificial aplicada",
-      "Dashboards",
-      "Análise e visualização de dados",
-      "Assistentes inteligentes",
-    ],
-    tone: "coral",
-  },
-  {
-    id: "consultoria",
-    index: "04",
-    title: "Consultoria e Soluções Estratégicas",
-    kicker: "Diagnóstico e planejamento",
-    description:
-      "Ajudamos organizações a identificar oportunidades e transformar necessidades operacionais em projetos tecnológicos.",
-    services: [
-      "Diagnóstico de processos",
-      "Prototipação de soluções",
-      "Modernização de sistemas",
-      "Planejamento de projetos digitais",
-      "Desenvolvimento de soluções personalizadas",
+      "Diagnóstico de dados e riscos",
+      "Política de privacidade e avisos",
+      "Controle de acesso nos sistemas",
+      "Registro de consentimentos",
+      "Treinamento da equipe",
+      "Revisão e manutenção mensal",
     ],
     tone: "sand",
   },
@@ -83,22 +69,29 @@ export const pillars: Pillar[] = [
 
 /** Capacidades exibidas na faixa contínua (marquee). */
 export const capabilities = [
-  "Sites institucionais",
-  "Sistemas web",
-  "Aplicativos mobile",
-  "Automação de processos",
-  "Inteligência artificial",
-  "Dashboards",
+  "Sites",
+  "Landing pages",
+  "Agendamento online",
+  "Recepção com IA no WhatsApp",
+  "Lembretes de consulta",
+  "Automações",
   "Integrações",
-  "Sistemas de gestão",
-  "Produtos digitais",
+  "Diagnóstico LGPD",
+  "Proteção de dados",
 ];
 
-export const audiences = [
-  "Pequenas e médias empresas",
-  "Clínicas e saúde",
-  "Instituições de ensino",
-  "Empresas de tecnologia",
-  "Laboratórios e pesquisa",
-  "Organizações em modernização",
+/** Projetos fora do cardápio principal, feitos só sob consulta. */
+export const onRequest = "Apps, sistemas sob medida e dashboards";
+
+export type Audience = {
+  label: string;
+  /** Página dedicada à especialidade, quando existir. */
+  href?: string;
+  featured?: boolean;
+};
+
+export const audiences: Audience[] = [
+  { label: "Clínicas e consultórios", href: "/saude", featured: true },
+  { label: "Escolas e cursos" },
+  { label: "Pequenos negócios de serviço" },
 ];

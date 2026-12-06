@@ -33,7 +33,7 @@ export type Project = {
   technologies: string[];
   /** Participação da Caora no projeto. */
   role: string;
-  /** Créditos de equipe/instituição. */
+  /** Créditos de equipe/instituição. Vazio = bloco de créditos não aparece. */
   credits: string;
   images: ProjectImage[];
   /** Arte temporária usada enquanto não há imagens reais. */
@@ -64,7 +64,8 @@ export const projects: Project[] = [
     technologies: [],
     // TODO(confirmar): descrever o papel exato da Caora e da equipe.
     role: "Desenvolvimento de funcionalidades de recomendação e personalização.",
-    credits: "Projeto colaborativo. Os créditos completos da equipe serão publicados em breve.",
+    // TODO(confirmar): preencher com os créditos reais da equipe/instituição.
+    credits: "",
     images: [],
     cover: "orbit",
     published: true,
@@ -91,7 +92,8 @@ export const projects: Project[] = [
     technologies: [],
     // TODO(confirmar): descrever o papel exato da Caora e da equipe.
     role: "Desenvolvimento do produto digital e da experiência do aplicativo.",
-    credits: "Projeto colaborativo. Os créditos completos da equipe serão publicados em breve.",
+    // TODO(confirmar): preencher com os créditos reais da equipe/instituição.
+    credits: "",
     images: [],
     cover: "cells",
     published: true,
