@@ -71,7 +71,12 @@ export async function Footer() {
         </div>
 
         <div className="label-mono mt-16 flex flex-col gap-3 border-t border-white/10 py-6 text-mist sm:flex-row sm:justify-between">
-          <p>© {year} Caora. Todos os direitos reservados.</p>
+          <p>
+            © {year} Caora. Todos os direitos reservados.{" "}
+            <Link href="/privacidade" className="underline underline-offset-4 transition-colors hover:text-lime">
+              Privacidade
+            </Link>
+          </p>
           <p>{siteConfig.tagline}</p>
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProject, publishedProjects } from "@/data/projects";
 import { ProjectMedia } from "@/components/projects/ProjectMedia";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -58,6 +58,23 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
           <p className="label-mono mt-10 text-lime">{project.category}</p>
           <h1 className="display mt-4 text-[clamp(3.4rem,12vw,11rem)] text-paper">{project.name}</h1>
           <p className="mt-8 max-w-[44ch] text-[1.15rem] leading-relaxed text-paper/80 md:text-[1.35rem]">{project.summary}</p>
+          {project.links && project.links.length > 0 && (
+            <ul className="mt-10 flex flex-wrap gap-3">
+              {project.links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-full px-5 py-3 text-[0.95rem] font-medium text-paper ring-1 ring-white/25 transition-colors duration-300 hover:bg-lime hover:text-ink hover:ring-lime"
+                  >
+                    {l.label}
+                    <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className="mx-auto max-w-[1400px] px-5 md:px-10">
           <div className="relative aspect-[16/10] overflow-hidden rounded-t-[4px] md:aspect-[21/9]">
@@ -76,6 +93,17 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
               </div>
             ))}
           </dl>
+
+          {project.facts && project.facts.length > 0 && (
+            <dl className="grid gap-px overflow-hidden rounded-[4px] bg-ink/15 ring-1 ring-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+              {project.facts.map((f) => (
+                <div key={f.label} className="bg-paper p-6 md:p-8">
+                  <dt className="label-mono text-slate">{f.label}</dt>
+                  <dd className="mt-3 font-display text-[1.35rem] leading-[1.15] font-semibold tracking-[-0.02em]">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
           <Block label="Contexto">
             <p className="font-display text-[1.5rem] leading-[1.25] font-medium tracking-[-0.02em] md:text-[2rem]">{project.context}</p>

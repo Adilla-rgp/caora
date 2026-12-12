@@ -3,6 +3,7 @@ import { Check, Plus } from "lucide-react";
 import { getPrimaryContact, siteConfig } from "@/config/site";
 import { clinicFaq, clinicProblems, combo, lgpdSteps, reception, showPrices } from "@/data/saude";
 import { HeroField } from "@/components/sections/HeroField";
+import { WhatsAppDemo } from "@/components/sections/WhatsAppDemo";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
@@ -112,12 +113,48 @@ export default function SaudePage() {
         </div>
       </section>
 
+      {/* Demonstração */}
+      <section aria-labelledby="demo-title" className="relative overflow-hidden bg-ink-2">
+        <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-6">
+            <SectionLabel index="02">Veja funcionando</SectionLabel>
+            <Reveal>
+              <h2 id="demo-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
+                21h, quinta-feira. <span className="serif-accent text-lime">Consulta marcada.</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-6 max-w-[46ch] text-[1.1rem] leading-relaxed text-paper/85">
+                A recepção com IA responde na hora, oferece os horários livres, agenda e confirma na
+                véspera. Quando a pergunta é clínica, ela não opina: passa a conversa para a sua equipe.
+              </p>
+            </Reveal>
+            <ul className="mt-10 space-y-3">
+              {[
+                "Responde fora do horário, com as informações da sua clínica",
+                "Agenda nos horários livres e confirma na véspera",
+                "Não dá diagnóstico nem orientação de tratamento",
+                "Passa para uma pessoa quando o assunto pede",
+              ].map((t) => (
+                <li key={t} className="flex gap-3 leading-relaxed text-paper/90">
+                  <Check aria-hidden className="mt-1 size-4 shrink-0 text-lime" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <WhatsAppDemo />
+          </div>
+        </div>
+      </section>
+
       {/* Recepção com IA */}
       <section id="pacotes" aria-labelledby="recepcao-title" className="bg-ink">
         <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <SectionLabel index="02">Atendimento</SectionLabel>
+              <SectionLabel index="03">Atendimento</SectionLabel>
               <Reveal>
                 <h2 id="recepcao-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
                   {reception.title}
@@ -180,7 +217,7 @@ export default function SaudePage() {
         <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
-              <SectionLabel index="03" tone="light">
+              <SectionLabel index="04" tone="light">
                 Proteção de dados
               </SectionLabel>
               <Reveal>
@@ -226,7 +263,7 @@ export default function SaudePage() {
         <div aria-hidden className="bg-grid-dark absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
         <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 py-24 md:grid-cols-12 md:items-end md:px-10 md:py-32">
           <div className="md:col-span-7">
-            <SectionLabel index="04">Combo</SectionLabel>
+            <SectionLabel index="05">Combo</SectionLabel>
             <Reveal>
               <h2 id="combo-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
                 {combo.title} <span className="serif-accent text-lime">funcionam melhor.</span>
@@ -248,7 +285,7 @@ export default function SaudePage() {
       <section aria-labelledby="faq-title" className="bg-ink">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <SectionLabel index="05">Perguntas</SectionLabel>
+            <SectionLabel index="06">Perguntas</SectionLabel>
             <Reveal>
               <h2 id="faq-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
                 O que as clínicas <span className="serif-accent text-lime">perguntam.</span>
