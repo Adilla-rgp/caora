@@ -36,6 +36,10 @@ export type Project = {
   /** Créditos de equipe/instituição. Vazio = bloco de créditos não aparece. */
   credits: string;
   images: ProjectImage[];
+  /** Números e fatos verificáveis (ex.: dados da loja de apps). Opcional. */
+  facts?: { label: string; value: string }[];
+  /** Links públicos do produto (loja, site). Opcional. */
+  links?: { label: string; href: string }[];
   /** Arte temporária usada enquanto não há imagens reais. */
   cover: "orbit" | "cells" | "grid";
   published: boolean;
@@ -74,26 +78,41 @@ export const projects: Project[] = [
     slug: "histoclick",
     name: "Histoclick",
     category: "Aplicativo mobile · Educação em saúde",
-    format: "Aplicativo mobile",
+    format: "Aplicativo iPhone",
     summary:
-      "Aplicativo educacional para consulta e estudo de lâminas histopatológicas e estruturas microscópicas.",
+      "Atlas interativo de histopatologia bucal para estudantes de Odontologia, com lâminas reais e 35 patologias organizadas para estudo.",
     context:
-      "O estudo de histopatologia depende de observação: reconhecer estruturas microscópicas exige acesso frequente a lâminas e a referências bem organizadas.",
+      "Na patologia bucal, aprender é reconhecer: o estudante precisa ver muitas lâminas e saber exatamente para qual estrutura está olhando. Fora do laboratório, esse material costuma ficar espalhado em livros, apostilas e fotos soltas.",
     problem:
-      "Reunir conteúdo científico visual em um formato acessível, que permita consultar e estudar lâminas também fora do laboratório.",
+      "Como levar lâminas reais para o celular de um jeito que ensine, e não só mostre: que aponte cada estrutura, junte clínica e histopatologia e ajude o aluno a voltar ao conteúdo com frequência?",
     solution:
-      "Um aplicativo mobile que organiza lâminas e estruturas microscópicas em uma experiência de estudo interativa, pensada para consulta rápida e aprendizagem contínua.",
+      "Um atlas digital em que o estudante toca em um número ou região da lâmina e vê o nome da estrutura destacada, com zoom. Cada uma das 35 patologias tem abas de Clínica, Histopatologia, Lâminas em pequeno e grande aumento e Curiosidades, com busca, favoritos, histórico e lembretes de estudo.",
     highlights: [
-      "Aplicativo mobile",
-      "Organização de conteúdo científico",
-      "Experiência de aprendizagem interativa",
-      "Desenvolvimento de produto digital",
+      "Lâminas reais com estruturas marcadas ao toque",
+      "Zoom em pequeno e grande aumento",
+      "35 patologias em abas de Clínica, Histopatologia, Lâminas e Curiosidades",
+      "Busca por nome e navegação por categoria",
+      "Favoritos e acesso rápido aos últimos vistos",
+      "Lembretes de estudo com curiosidades, duas vezes por semana",
+      "Conteúdo com referências bibliográficas no app",
+      "Publicado na App Store, gratuito",
     ],
     technologies: [],
+    facts: [
+      { label: "Conteúdo", value: "35 patologias bucais" },
+      { label: "Plataforma", value: "iPhone (iOS 16.4+) e Mac com Apple Silicon" },
+      { label: "Preço", value: "Gratuito" },
+      { label: "Loja", value: "App Store · Educação" },
+    ],
+    links: [
+      { label: "Ver na App Store", href: "https://apps.apple.com/br/app/histoclick-patologia-bucal/id6837033760" },
+      { label: "Site do Histoclick", href: "https://histoclick.com.br" },
+    ],
     // TODO(confirmar): descrever o papel exato da Caora e da equipe.
     role: "Desenvolvimento do produto digital e da experiência do aplicativo.",
-    // TODO(confirmar): preencher com os créditos reais da equipe/instituição.
-    credits: "",
+    // Fonte: página do app na App Store. TODO(confirmar): nomes da equipe de conteúdo.
+    credits:
+      "Publicado na App Store por Camila Pinheiro Ferreira. Conteúdo científico escrito por cirurgiões-dentistas, estudantes e professores doutores em patologia oral, com referências bibliográficas no aplicativo.",
     images: [],
     cover: "cells",
     published: true,
