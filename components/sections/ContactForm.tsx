@@ -4,6 +4,8 @@ import { useRef, useState, type FormEvent } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { ArrowRight, Check, LoaderCircle, TriangleAlert } from "lucide-react";
+import Link from "next/link";
+import { track } from "@vercel/analytics";
 import { projectTypes } from "@/data/content";
 import { LIMITS, normalize, validate, type ContactErrors } from "@/lib/contact-schema";
 
@@ -108,6 +110,7 @@ export function ContactForm({ fallbackChannels }: { fallbackChannels: boolean })
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string; errors?: ContactErrors };
       if (res.ok) {
+        track("form_submit", { projectType: payload.projectType || "não informado" });
         setStatus({ kind: "success" });
         formRef.current?.reset();
         setProjectType("");
@@ -240,7 +243,10 @@ export function ContactForm({ fallbackChannels }: { fallbackChannels: boolean })
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[0.85rem] text-mist">
-          Usamos seus dados apenas para responder a este contato.
+          Usamos seus dados apenas para responder a este contato.{" "}
+          <Link href="/privacidade" className="underline underline-offset-4 transition-colors hover:text-lime">
+            Política de privacidade
+          </Link>
         </p>
         <button
           type="submit"

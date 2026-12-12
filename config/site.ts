@@ -32,6 +32,21 @@ export const siteConfig = {
     },
   },
 
+  /**
+   * Dados do responsável pelo site, usados na política de privacidade.
+   * Campos vazios não aparecem. Preencha antes de divulgar o site.
+   */
+  legal: {
+    /** Razão social ou nome do responsável. Ex.: "Caora Tecnologia Ltda." */
+    controller: "",
+    /** CNPJ (ou deixe vazio). Ex.: "00.000.000/0001-00" */
+    cnpj: "",
+    /** E-mail para pedidos de titulares (LGPD). Vazio = usa contact.email. */
+    privacyEmail: "",
+    /** Data da última revisão da política (texto livre). */
+    privacyUpdatedAt: "12 de dezembro de 2026",
+  },
+
   /** Redes sociais — adicione somente perfis reais. Itens sem URL não são exibidos. */
   social: [
     // { label: "LinkedIn", href: "https://www.linkedin.com/company/..." },
