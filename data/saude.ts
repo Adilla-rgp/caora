@@ -123,3 +123,41 @@ export const clinicFaq = [
     a: "Não. Cuidamos da parte técnica e operacional: sistemas, acessos, rotina e documentos de privacidade. Se a clínica tiver um advogado, trabalhamos junto com ele.",
   },
 ];
+
+/**
+ * Conversa da demonstração animada (componente WhatsAppDemo).
+ * Fictícia: mostra o que a recepção com IA faz e o que ela não faz.
+ */
+export type DemoStep =
+  | { from: "patient" | "ai"; text: string; time: string }
+  | { from: "divider"; text: string };
+
+export const demoChat: DemoStep[] = [
+  { from: "divider", text: "Quinta · 21:14" },
+  { from: "patient", text: "Oi! Vocês atendem sábado? Queria marcar uma limpeza", time: "21:14" },
+  {
+    from: "ai",
+    text: "Olá! Aqui é a recepção da Clínica Exemplo. Atendemos sábado das 8h às 12h. Para limpeza, tenho estes horários:\n\nSábado · 9h ou 10h30\nSegunda · 8h",
+    time: "21:14",
+  },
+  { from: "patient", text: "Sábado 10h30", time: "21:15" },
+  {
+    from: "ai",
+    text: "Pronto, Maria: limpeza no sábado às 10h30 com a Dra. Ana. Na sexta eu te mando um lembrete para confirmar.",
+    time: "21:15",
+  },
+  { from: "divider", text: "Sexta · 18:00" },
+  {
+    from: "ai",
+    text: "Oi, Maria! Sua limpeza é amanhã às 10h30. Responda 1 para confirmar ou 2 para remarcar.",
+    time: "18:00",
+  },
+  { from: "patient", text: "1", time: "18:07" },
+  { from: "patient", text: "Ah, meu dente dói quando tomo gelado. É grave?", time: "18:08" },
+  {
+    from: "ai",
+    text: "Confirmado! Sobre a dor: quem pode avaliar é a dentista, e eu não dou orientação clínica por aqui. Já passei sua mensagem para a equipe, que te responde em seguida.",
+    time: "18:08",
+  },
+  { from: "divider", text: "Conversa passada para a equipe" },
+];
