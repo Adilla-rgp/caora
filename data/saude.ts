@@ -75,10 +75,10 @@ export const reception = {
 export const lgpdSteps = [
   {
     index: "01",
-    name: "Diagnóstico",
+    name: "Diagnóstico completo",
     tag: "Porta de entrada",
     price: "R$ 990",
-    text: "Mapeamos onde estão os dados dos pacientes, quem acessa e o que expõe a clínica. Você recebe um relatório com os riscos e o que corrigir primeiro.",
+    text: "Vai além do diagnóstico grátis de 1 página: mapeamos onde estão os dados dos pacientes, quem acessa e o que expõe a clínica. Você recebe um relatório com os riscos e o que corrigir primeiro.",
   },
   {
     index: "02",

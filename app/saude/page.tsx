@@ -229,7 +229,7 @@ export default function SaudePage() {
             <Reveal className="md:col-span-5" delay={0.1}>
               <p className="max-w-[44ch] leading-relaxed text-slate">
                 Adequação feita no sistema e na rotina da recepção, não só em documento. Começa por
-                um diagnóstico com preço fechado.
+                um diagnóstico completo, com preço fechado.
               </p>
             </Reveal>
           </div>
