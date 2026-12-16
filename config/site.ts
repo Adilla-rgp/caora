@@ -9,8 +9,8 @@
 
 export const siteConfig = {
   name: "Caora",
-  /** URL pública definitiva (sem barra no final). Usada em SEO, sitemap e Open Graph. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://caora.com.br",
+  /** URL pública (sem barra no final). Usada em SEO, sitemap e Open Graph. Troque quando o domínio próprio estiver no ar. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://caora.vercel.app",
   locale: "pt_BR",
   title: "Caora — Sites, IA no WhatsApp e LGPD para negócios",
   description:
@@ -24,9 +24,9 @@ export const siteConfig = {
     email: "",
     whatsapp: {
       /** Número no formato internacional, apenas dígitos. Ex.: "5511999999999" */
-      number: "",
+      number: "5598983494118",
       /** Mensagem inicial sugerida ao abrir a conversa. */
-      message: "Olá, Caora! Gostaria de conversar sobre um projeto.",
+      message: "Olá! Vim pelo site da Caora e quero um diagnóstico grátis.",
       /** Mensagem usada nos CTAs da página /saude. */
       clinicMessage: "Olá! Tenho uma clínica e quero saber da recepção com IA.",
     },
@@ -58,6 +58,7 @@ export const siteConfig = {
     { label: "Início", href: "/#inicio" },
     { label: "Serviços", href: "/#solucoes" },
     { label: "Saúde", href: "/saude" },
+    { label: "Academias", href: "/#academias" },
     { label: "Projetos", href: "/#projetos" },
     { label: "Sobre", href: "/#sobre" },
     { label: "Contato", href: "/#contato" },

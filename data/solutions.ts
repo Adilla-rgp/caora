@@ -56,7 +56,7 @@ export const pillars: Pillar[] = [
     description:
       "Proteção de dados feita no sistema e na operação, não só no papel: descobrimos onde estão os dados, corrigimos o que expõe e mantemos tudo em dia.",
     services: [
-      "Diagnóstico de dados e riscos",
+      "Diagnóstico completo de dados e riscos",
       "Política de privacidade e avisos",
       "Controle de acesso nos sistemas",
       "Registro de consentimentos",
@@ -76,7 +76,7 @@ export const capabilities = [
   "Lembretes de consulta",
   "Automações",
   "Integrações",
-  "Diagnóstico LGPD",
+  "Diagnóstico LGPD completo",
   "Proteção de dados",
 ];
 

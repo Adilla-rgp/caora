@@ -8,7 +8,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 function ConnectGraphic() {
   return (
     <svg viewBox="0 0 400 360" className="h-auto w-full" role="img" aria-labelledby="venn-title">
-      <title id="venn-title">Design, código e conformidade se encontram na Caora</title>
+      <title id="venn-title">Design, código e conformidade se encontram na Caora</title>{" "}
       <g fill="none" stroke="currentColor" strokeWidth="1.2">
         <circle cx="150" cy="140" r="105" />
         <circle cx="250" cy="140" r="105" />
@@ -17,8 +17,8 @@ function ConnectGraphic() {
       <rect x="191" y="160" width="18" height="18" className="fill-lime" />
       <rect x="191" y="160" width="18" height="18" fill="none" stroke="currentColor" />
       <g className="font-mono" fontSize="10" letterSpacing="0.5" fill="currentColor">
-        <text x="80" y="110">DESIGN</text>
-        <text x="262" y="110">CÓDIGO</text>
+        <text x="80" y="110">DESIGN</text>{" "}
+        <text x="262" y="110">CÓDIGO</text>{" "}
         <text x="200" y="300" textAnchor="middle">CONFORMIDADE</text>
       </g>
     </svg>
@@ -76,7 +76,7 @@ export function Intro() {
                 );
                 const meta = (
                   <span className="label-mono flex shrink-0 items-center gap-2 text-slate">
-                    {a.featured && <span className="bg-ink px-1.5 py-0.5 text-paper">Especialidade</span>}
+                    {a.featured && <span className="bg-ink px-1.5 py-0.5 text-paper">Especialidade</span>}{" "}
                     {a.href ? (
                       <ArrowUpRight aria-hidden className="size-5 text-ink transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     ) : (
@@ -88,12 +88,12 @@ export function Intro() {
                   <Reveal as="li" key={a.label} delay={i * 0.05} y={16} className="border-b border-ink/15">
                     {a.href ? (
                       <Link href={a.href} className="group flex items-baseline justify-between gap-4 py-4">
-                        {name}
+                        {name}{" "}
                         {meta}
                       </Link>
                     ) : (
                       <div className="group flex items-baseline justify-between gap-4 py-4">
-                        {name}
+                        {name}{" "}
                         {meta}
                       </div>
                     )}

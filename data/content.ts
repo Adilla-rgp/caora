@@ -17,11 +17,12 @@ export const principles = [
   },
 ];
 
-export const processSteps = [
+export const processSteps: { index: string; title: string; badge?: string; text: string }[] = [
   {
     index: "01",
     title: "Diagnóstico",
-    text: "Conversamos com quem atende, olhamos o que já existe e definimos o que precisa mudar e o que vamos medir.",
+    badge: "Grátis",
+    text: "O primeiro passo é grátis. Conversamos com quem atende, olhamos o que já existe e entregamos um diagnóstico de 1 página com o que precisa mudar e o que vamos medir.",
   },
   {
     index: "02",

@@ -182,7 +182,7 @@ export default function SaudePage() {
                 }`}
               >
                 <p className="label-mono text-mist">
-                  Nível {String(i + 1).padStart(2, "0")}
+                  Nível {String(i + 1).padStart(2, "0")}{" "}
                   {t.highlight && <span className="ml-3 bg-lime px-1.5 py-0.5 text-ink">Recomendado</span>}
                 </p>
                 <h3 className="mt-5 font-display text-[2rem] leading-none font-semibold tracking-[-0.035em] text-paper">
@@ -229,7 +229,7 @@ export default function SaudePage() {
             <Reveal className="md:col-span-5" delay={0.1}>
               <p className="max-w-[44ch] leading-relaxed text-slate">
                 Adequação feita no sistema e na rotina da recepção, não só em documento. Começa por
-                um diagnóstico com preço fechado.
+                um diagnóstico completo, com preço fechado.
               </p>
             </Reveal>
           </div>

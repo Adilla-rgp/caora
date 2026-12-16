@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
 import { Solutions } from "@/components/sections/Solutions";
+import { Gyms } from "@/components/sections/Gyms";
 import { Projects } from "@/components/sections/Projects";
 import { Approach } from "@/components/sections/Approach";
 import { Process } from "@/components/sections/Process";
@@ -40,6 +41,7 @@ export default function Home() {
       <Hero />
       <Intro />
       <Solutions />
+      <Gyms />
       <Projects />
       <Approach />
       <Process />

@@ -20,6 +20,7 @@ npm run lint
 | **Portfólio** (textos, créditos, imagens, publicação) | `data/projects.ts` |
 | Cores, fontes e tokens visuais | `app/globals.css` (`@theme`) |
 | Política de privacidade (`/privacidade`) e dados do responsável (`legal`) | `app/privacidade/page.tsx` + `config/site.ts` |
+| Seção "Academias e estúdios" da home e o mockup | `data/academias.ts` |
 | Conversa da demonstração do WhatsApp em `/saude` | `data/saude.ts` (`demoChat`) |
 | Medição de visitas e eventos | `components/analytics/SiteAnalytics.tsx` |
 | Envio do formulário | `app/api/contact/route.ts` + variáveis de ambiente |
@@ -28,14 +29,13 @@ Campos de contato vazios são tratados como "não configurado": o canal some do 
 CTAs passam a levar ao formulário.
 
 Com `contact.whatsapp.number` preenchido (só dígitos, com DDI e DDD, ex.: `5598999999999`):
-os CTAs viram "Falar no WhatsApp", aparece o botão flutuante e o número entra nos dados
-estruturados. Em `/saude`, a conversa abre com `contact.whatsapp.clinicMessage`.
+os CTAs viram "Falar no WhatsApp", aparecem o botão do topo e o flutuante e o número entra nos dados
+estruturados. Os CTAs do conteúdo de `/saude` abrem a conversa com `contact.whatsapp.clinicMessage`.
 
 ## Publicação (Vercel)
 
-1. `NEXT_PUBLIC_SITE_URL`: o padrão é `https://caora.com.br`. Enquanto o domínio não
-   estiver ligado, defina `https://caora.vercel.app` para canonical, sitemap e Open Graph
-   apontarem para um endereço que existe.
+1. `NEXT_PUBLIC_SITE_URL`: o padrão é `https://caora.vercel.app`. Quando o domínio próprio
+   estiver no ar, defina a variável com ele para atualizar canonical, sitemap e Open Graph.
 2. Medição: no painel da Vercel, ative **Analytics** no projeto. Ela conta visitas sem
    cookies. Os eventos `whatsapp_click` e `form_submit` só aparecem em plano que inclua
    eventos personalizados.

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { getPrimaryContact, siteConfig } from "@/config/site";
+import { getWhatsAppHref, siteConfig } from "@/config/site";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 export function Header() {
@@ -14,7 +14,7 @@ export function Header() {
   const [active, setActive] = useState<string>("");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
-  const cta = getPrimaryContact();
+  const wa = getWhatsAppHref();
 
   // Aparência do header ao rolar
   useEffect(() => {
@@ -72,7 +72,7 @@ export function Header() {
           <Wordmark />
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label="Principal" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {siteConfig.nav.map((item) => {
               const id = item.href.split("#")[1];
@@ -82,7 +82,7 @@ export function Header() {
                   <a
                     href={item.href}
                     aria-current={isActive ? "true" : undefined}
-                    className={`relative rounded-full px-4 py-2 text-[0.9rem] transition-colors duration-300 ${
+                    className={`relative rounded-full px-3.5 py-2 text-[0.9rem] transition-colors duration-300 ${
                       isActive ? "text-paper" : "text-mist hover:text-paper"
                     }`}
                   >
@@ -101,13 +101,25 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={cta.href}
-            {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="hidden rounded-full bg-lime px-5 py-2.5 text-[0.88rem] font-medium text-ink transition-colors duration-300 hover:bg-paper sm:inline-flex"
+          <Link
+            href="/#formulario"
+            className={`hidden rounded-full px-5 py-2.5 text-[0.88rem] font-medium transition-colors duration-300 sm:inline-flex ${
+              wa ? "text-paper ring-1 ring-white/20 ring-inset hover:bg-white/5 hover:ring-white/60" : "bg-lime text-ink hover:bg-paper"
+            }`}
           >
-            {cta.label}
-          </a>
+            Fale com a Caora
+          </Link>
+          {wa && (
+            <a
+              href={wa}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden rounded-full bg-lime px-4 py-2.5 text-[0.82rem] font-medium whitespace-nowrap text-ink transition-colors duration-300 hover:bg-paper min-[360px]:inline-flex sm:px-5 sm:text-[0.88rem]"
+            >
+              Falar no WhatsApp
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -115,7 +127,7 @@ export function Header() {
             aria-controls="mobile-menu"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             onClick={() => setOpen((v) => !v)}
-            className="relative inline-flex size-11 items-center justify-center rounded-full text-paper ring-1 ring-white/15 md:hidden"
+            className="relative inline-flex size-11 items-center justify-center rounded-full text-paper ring-1 ring-white/15 xl:hidden"
           >
             <span
               aria-hidden
@@ -137,7 +149,7 @@ export function Header() {
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0 round 28px)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0 round 28px)" }}
             transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            className="bg-grid-dark fixed inset-x-3 top-[4.75rem] bottom-3 flex flex-col justify-between overflow-y-auto rounded-[28px] bg-ink-2 p-6 shadow-[0_0_0_1px_rgb(255_255_255/0.08)] md:hidden"
+            className="bg-grid-dark fixed inset-x-3 top-[4.75rem] bottom-3 flex flex-col justify-between overflow-y-auto rounded-[28px] bg-ink-2 p-6 shadow-[0_0_0_1px_rgb(255_255_255/0.08)] xl:hidden"
           >
             <nav aria-label="Menu móvel">
               <ul className="flex flex-col">
@@ -152,10 +164,10 @@ export function Header() {
                     <a
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-baseline justify-between py-4 font-display text-[2.4rem] leading-none font-semibold tracking-[-0.04em] text-paper"
+                      className="flex items-baseline justify-between py-3.5 font-display text-[2.1rem] leading-none font-semibold tracking-[-0.04em] text-paper"
                     >
-                      {item.label}
-                      <span className="label-mono text-mist">0{i + 1}</span>
+                      {item.label}{" "}
+                      <span aria-hidden className="label-mono text-mist">0{i + 1}</span>
                     </a>
                   </m.li>
                 ))}
@@ -165,16 +177,29 @@ export function Header() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="mt-8 space-y-4"
+              className="mt-8 space-y-3"
             >
-              <a
-                href={cta.href}
-                {...(cta.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              <Link
+                href="/#formulario"
                 onClick={() => setOpen(false)}
-                className="flex w-full items-center justify-center rounded-full bg-lime px-6 py-4 font-medium text-ink"
+                className={`flex w-full items-center justify-center rounded-full px-6 py-4 font-medium ${
+                  wa ? "text-paper ring-1 ring-white/20 ring-inset" : "bg-lime text-ink"
+                }`}
               >
-                {cta.label}
-              </a>
+                Fale com a Caora
+              </Link>
+              {wa && (
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="flex w-full items-center justify-center rounded-full bg-lime px-6 py-4 font-medium text-ink"
+                >
+                  Falar no WhatsApp
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              )}
               <p className="label-mono text-center text-mist">Sites · IA no WhatsApp · LGPD</p>
             </m.div>
           </m.div>
