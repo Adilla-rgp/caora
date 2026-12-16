@@ -1,8 +1,6 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
 import { Plus } from "lucide-react";
 import { capabilities, onRequest, pillars, type Pillar } from "@/data/solutions";
 import { PillarGlyph } from "@/components/graphics/PillarGlyph";
@@ -32,7 +30,6 @@ function ServiceList({ pillar }: { pillar: Pillar }) {
 export function Solutions() {
   const [active, setActive] = useState(0);
   const uid = useId();
-  const current = pillars[active];
   const total = String(pillars.length).padStart(2, "0");
 
   return (
@@ -55,14 +52,24 @@ export function Solutions() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-12 lg:gap-12">
-          {/* Lista de pilares */}
-          <ul className="lg:col-span-6">
-            {pillars.map((p, i) => {
-              const isActive = i === active;
-              const panelId = `${uid}-panel-${p.id}`;
-              return (
-                <li key={p.id} className="border-t border-white/12 last:border-b">
+        {/*
+          Cada serviço aparece uma única vez no HTML. No celular o painel abre abaixo do
+          título; no desktop os painéis ocupam a mesma célula, na coluna da direita.
+        */}
+        <ul className="mt-16 md:mt-24 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-12">
+          {pillars.map((p, i) => {
+            const isActive = i === active;
+            const panelId = `${uid}-panel-${p.id}`;
+            return (
+              <li
+                key={p.id}
+                className="border-t border-white/12 last:border-b lg:contents"
+                style={{ ["--glyph-tone" as string]: toneVar[p.tone] }}
+              >
+                <h3
+                  className={`lg:col-start-1 lg:border-t lg:border-white/12 ${i === pillars.length - 1 ? "lg:border-b" : ""}`}
+                  style={{ gridRowStart: i + 1 }}
+                >
                   <button
                     type="button"
                     aria-expanded={isActive}
@@ -72,14 +79,13 @@ export function Solutions() {
                       if (window.matchMedia("(min-width: 1024px)").matches) setActive(i);
                     }}
                     className="group grid w-full grid-cols-[3rem_1fr_auto] items-center gap-3 py-6 text-left md:grid-cols-[4.5rem_1fr_auto] md:py-8"
-                    style={{ ["--glyph-tone" as string]: toneVar[p.tone] }}
                   >
                     <span
                       className={`label-mono transition-colors duration-300 ${isActive ? "" : "text-mist"}`}
                       style={isActive ? { color: toneVar[p.tone] } : undefined}
                     >
                       {p.index}
-                    </span>
+                    </span>{" "}
                     <span>
                       <span
                         className={`block font-display text-[1.65rem] leading-[1.02] font-semibold tracking-[-0.035em] transition-[color,transform] duration-500 ease-[var(--ease-out-expo)] md:text-[2.4rem] ${
@@ -87,7 +93,7 @@ export function Solutions() {
                         }`}
                       >
                         {p.title}
-                      </span>
+                      </span>{" "}
                       <span className="label-mono mt-2 block text-mist">{p.kicker}</span>
                     </span>
                     <Plus
@@ -100,65 +106,40 @@ export function Solutions() {
                       style={{ background: toneVar[p.tone] }}
                     />
                   </button>
+                </h3>
 
-                  {/* Painel inline — mobile/tablet */}
-                  <div id={panelId} className="lg:hidden">
-                    <AnimatePresence initial={false}>
-                      {isActive && (
-                        <m.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="pb-8 pl-0 md:pl-[4.5rem]">
-                            <p className="max-w-[52ch] text-[1.05rem] leading-relaxed text-paper/85">{p.description}</p>
-                            <div className="mt-6">
-                              <ServiceList pillar={p} />
-                            </div>
-                          </div>
-                        </m.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-
-          {/* Painel de detalhe — desktop */}
-          <div className="hidden lg:col-span-6 lg:block" aria-live="polite">
-            <div
-              className="bg-grid-dark sticky top-28 overflow-hidden rounded-[4px] bg-ink-2 p-10 ring-1 ring-white/10"
-              style={{ ["--glyph-tone" as string]: toneVar[current.tone] }}
-            >
-              <AnimatePresence mode="wait">
-                <m.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                <div
+                  id={panelId}
+                  className={`grid transition-[grid-template-rows,opacity,visibility,translate] duration-500 ease-[var(--ease-out-expo)] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:grid-rows-[1fr] ${
+                    isActive ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0 lg:translate-y-4"
+                  }`}
                 >
-                  <div className="flex items-start justify-between gap-6">
-                    <p className="label-mono" style={{ color: toneVar[current.tone] }}>
-                      Serviço {current.index} / {total}
-                    </p>
-                    <PillarGlyph id={current.id} className="size-40 shrink-0 text-paper/80 xl:size-48" />
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="pb-8 md:pl-[4.5rem] lg:h-full lg:rounded-[4px] lg:bg-ink-2 lg:bg-[linear-gradient(to_right,rgb(255_255_255/0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.045)_1px,transparent_1px)] lg:bg-[size:72px_72px] lg:p-10 lg:ring-1 lg:ring-white/10 lg:ring-inset">
+                      <div aria-hidden className="hidden lg:block">
+                        <div className="flex items-start justify-between gap-6">
+                          <p className="label-mono" style={{ color: toneVar[p.tone] }}>
+                            Serviço {p.index} / {total}
+                          </p>
+                          <PillarGlyph id={p.id} className="size-40 shrink-0 text-paper/80 xl:size-48" />
+                        </div>
+                        <p className="mt-2 mb-5 max-w-[18ch] font-display text-[2rem] leading-[1.05] font-semibold tracking-[-0.035em] text-paper">
+                          {p.title}
+                        </p>
+                      </div>
+                      <p className="max-w-[52ch] text-[1.05rem] leading-relaxed text-paper/85 lg:max-w-[48ch] lg:text-[1.08rem] lg:text-paper/80">
+                        {p.description}
+                      </p>
+                      <div className="mt-6 lg:mt-8">
+                        <ServiceList pillar={p} />
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="mt-2 max-w-[18ch] font-display text-[2rem] leading-[1.05] font-semibold tracking-[-0.035em] text-paper">
-                    {current.title}
-                  </h3>
-                  <p className="mt-5 max-w-[48ch] text-[1.08rem] leading-relaxed text-paper/80">{current.description}</p>
-                  <div className="mt-8">
-                    <ServiceList pillar={current} />
-                  </div>
-                </m.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
 
         <p className="mt-14 max-w-[60ch] text-[0.95rem] leading-relaxed text-mist">
           {onRequest}: projetos sob consulta.

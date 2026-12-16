@@ -182,7 +182,7 @@ export default function SaudePage() {
                 }`}
               >
                 <p className="label-mono text-mist">
-                  Nível {String(i + 1).padStart(2, "0")}
+                  Nível {String(i + 1).padStart(2, "0")}{" "}
                   {t.highlight && <span className="ml-3 bg-lime px-1.5 py-0.5 text-ink">Recomendado</span>}
                 </p>
                 <h3 className="mt-5 font-display text-[2rem] leading-none font-semibold tracking-[-0.035em] text-paper">

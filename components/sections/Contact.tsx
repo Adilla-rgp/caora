@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { getEmailHref, getWhatsAppHref, siteConfig } from "@/config/site";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { ContactForm } from "./ContactForm";
 
@@ -8,7 +9,6 @@ export function Contact() {
   const wa = getWhatsAppHref();
   const mail = getEmailHref();
   const channels = [
-    wa && { label: "WhatsApp", value: "Conversar agora", href: wa, external: true },
     mail && { label: "E-mail", value: siteConfig.contact.email, href: mail, external: false },
   ].filter(Boolean) as { label: string; value: string; href: string; external: boolean }[];
 
@@ -37,11 +37,17 @@ export function Contact() {
                 "Enviamos uma proposta com escopo, prazo e preço fechados.",
               ].map((t, i) => (
                 <li key={t} className="flex gap-4 text-paper/85">
-                  <span className="label-mono pt-1 text-lime">0{i + 1}</span>
+                  <span className="label-mono pt-1 text-lime">0{i + 1}</span>{" "}
                   {t}
                 </li>
               ))}
             </ol>
+
+            {wa && (
+              <ButtonLink href={wa} external className="mt-12">
+                Falar no WhatsApp
+              </ButtonLink>
+            )}
 
             {channels.length > 0 && (
               <ul className="mt-12">
@@ -68,7 +74,7 @@ export function Contact() {
 
           <div id="formulario" className="scroll-mt-28 lg:col-span-6 lg:col-start-7">
             <div className="relative rounded-[4px] bg-ink-2 p-6 ring-1 ring-white/10 sm:p-10">
-              <ContactForm fallbackChannels={channels.length > 0} />
+              <ContactForm fallbackChannels={Boolean(wa) || channels.length > 0} />
             </div>
           </div>
         </div>

@@ -68,11 +68,10 @@ export function Hero() {
         </div>
 
         <div
-          aria-hidden
-          className="label-mono mt-10 hidden animate-fade items-center gap-4 border-t border-white/10 pt-5 text-mist/70 [animation-delay:900ms] md:flex"
+          className="label-mono mt-10 hidden animate-fade pr-36 min-[1720px]:pr-0 items-center gap-4 border-t border-white/10 pt-5 text-mist/70 [animation-delay:900ms] md:flex"
         >
-          <span>Desafio</span>
-          <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-lime/60" />
+          <span>Desafio</span>{" "}
+          <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-white/20 to-lime/60" />{" "}
           <span className="text-lime">Solução</span>
         </div>
       </div>

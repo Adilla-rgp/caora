@@ -19,17 +19,17 @@ export function Approach() {
 
               {/* Inversão da ordem: o diagrama da ideia */}
               <Reveal delay={0.15} className="mt-12">
-                <div className="label-mono space-y-4 text-mist" aria-label="Em vez de partir da ferramenta para o problema, partimos do problema, entendemos o contexto e chegamos à solução.">
+                <div role="img" className="label-mono space-y-4 text-mist" aria-label="Em vez de partir da ferramenta para o problema, partimos do problema, entendemos o contexto e chegamos à solução.">
                   <p className="flex flex-wrap items-center gap-3 line-through decoration-coral/80 decoration-[1.5px] opacity-70">
-                    <span>Ferramenta</span>
-                    <span aria-hidden>→</span>
-                    <span>Problema</span>
+                    <span>Ferramenta</span>{" "}
+                    <span aria-hidden>→</span>{" "}
+                    <span>Problema</span>{" "}
                   </p>
                   <p className="flex flex-wrap items-center gap-3 text-paper">
-                    <span>Problema</span>
-                    <span aria-hidden className="text-lime">→</span>
-                    <span>Contexto</span>
-                    <span aria-hidden className="text-lime">→</span>
+                    <span>Problema</span>{" "}
+                    <span aria-hidden className="text-lime">→</span>{" "}
+                    <span>Contexto</span>{" "}
+                    <span aria-hidden className="text-lime">→</span>{" "}
                     <span className="bg-lime px-1.5 py-0.5 text-ink">Solução</span>
                   </p>
                 </div>

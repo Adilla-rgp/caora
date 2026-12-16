@@ -47,6 +47,14 @@ export function Process() {
               </p>
               <h3 className="mt-3 font-display text-[1.7rem] font-semibold tracking-[-0.03em] md:text-[2rem]">
                 {s.title}
+                {s.badge && (
+                  <>
+                    {" "}
+                    <span className="label-mono ml-1 inline-block bg-lime px-1.5 py-0.5 align-middle font-normal text-ink">
+                      {s.badge}
+                    </span>
+                  </>
+                )}
               </h3>
               <p className="mt-4 max-w-[34ch] leading-relaxed text-slate">{s.text}</p>
             </Reveal>

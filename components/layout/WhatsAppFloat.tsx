@@ -1,18 +1,12 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
-import { getWhatsAppHref, siteConfig } from "@/config/site";
+import { getWhatsAppHref } from "@/config/site";
 
 /**
  * Botão flutuante de WhatsApp (canto inferior direito).
  * Só aparece quando o número está configurado em config/site.ts.
- * Em /saude, abre a conversa com a mensagem própria para clínicas.
  */
 export function WhatsAppFloat() {
-  const pathname = usePathname();
-  const message = pathname === "/saude" ? siteConfig.contact.whatsapp.clinicMessage : undefined;
-  const href = getWhatsAppHref(message);
+  const href = getWhatsAppHref();
   if (!href) return null;
 
   return (

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getEmailHref, getWhatsAppHref, siteConfig } from "@/config/site";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 async function getYear() {
@@ -47,13 +48,6 @@ export async function Footer() {
                   </a>
                 </li>
               )}
-              {wa && (
-                <li>
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="text-paper/85 transition-colors hover:text-lime">
-                    WhatsApp
-                  </a>
-                </li>
-              )}
               <li>
                 <Link href="/#formulario" className="text-paper/85 transition-colors hover:text-lime">
                   Formulário de contato
@@ -67,6 +61,11 @@ export async function Footer() {
                 </li>
               ))}
             </ul>
+            {wa && (
+              <ButtonLink href={wa} external className="mt-7">
+                Falar no WhatsApp
+              </ButtonLink>
+            )}
           </div>
         </div>
 
