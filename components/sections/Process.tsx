@@ -20,7 +20,7 @@ export function Process() {
         </SectionLabel>
         <Reveal>
           <h2 id="processo-title" className="display mt-8 max-w-[16ch] text-[clamp(2.4rem,6vw,5.6rem)]">
-            Prazo fechado, preço fechado, <span className="serif-accent text-slate">resultado medido.</span>
+            Prazo fechado, preço fechado, <span className="text-slate">resultado medido.</span>
           </h2>
         </Reveal>
 

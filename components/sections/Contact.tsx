@@ -20,7 +20,7 @@ export function Contact() {
             <SectionLabel index="07">Contato</SectionLabel>
             <Reveal>
               <h2 id="contato-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
-                Conte o que você <span className="serif-accent text-lime">precisa.</span>
+                Conte o que você <span className="text-mist">precisa.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -37,14 +37,14 @@ export function Contact() {
                 "Enviamos uma proposta com escopo, prazo e preço fechados.",
               ].map((t, i) => (
                 <li key={t} className="flex gap-4 text-paper/85">
-                  <span className="label-mono pt-1 text-lime">0{i + 1}</span>{" "}
+                  <span className="label-mono pt-1 text-mist">0{i + 1}</span>{" "}
                   {t}
                 </li>
               ))}
             </ol>
 
             {wa && (
-              <ButtonLink href={wa} external className="mt-12">
+              <ButtonLink href={wa} external variant="ghost" className="mt-12">
                 Falar no WhatsApp
               </ButtonLink>
             )}

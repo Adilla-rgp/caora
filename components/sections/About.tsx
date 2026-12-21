@@ -5,13 +5,12 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 export function About() {
   return (
     <section id="sobre" aria-labelledby="sobre-title" className="relative overflow-hidden bg-ink-2">
-      <div aria-hidden className="bg-grid-dark absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
-      <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
+            <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
         <SectionLabel index="06">Sobre a Caora</SectionLabel>
         <Reveal>
           <h2 id="sobre-title" className="display mt-8 max-w-[20ch] text-[clamp(2.3rem,5.6vw,5.2rem)] text-paper">
-            Um estúdio técnico com <span className="serif-accent text-lime">bom gosto</span>, de São Luís
-            para o Brasil.
+            Um estúdio técnico com bom gosto,{" "}
+            <span className="text-mist">de São Luís para o Brasil.</span>
           </h2>
         </Reveal>
 
@@ -31,7 +30,7 @@ export function About() {
           <dl className="lg:col-span-5 lg:col-start-8">
             {aboutFacts.map((f, i) => (
               <Reveal key={f.label} delay={0.08 * i} className="grid grid-cols-[7rem_1fr] gap-4 border-t border-white/12 py-6 last:border-b">
-                <dt className="label-mono pt-1 text-lime">{f.label}</dt>
+                <dt className="label-mono pt-1 text-mist">{f.label}</dt>
                 <dd className="leading-relaxed text-paper/85">{f.text}</dd>
               </Reveal>
             ))}

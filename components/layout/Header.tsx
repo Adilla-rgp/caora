@@ -64,7 +64,7 @@ export function Header() {
       <div
         className={`mx-auto flex h-14 max-w-[1400px] items-center justify-between rounded-full pr-2 pl-5 transition-[background-color,box-shadow,backdrop-filter] duration-500 md:h-16 md:pl-6 ${
           scrolled || open
-            ? "bg-ink/75 shadow-[0_0_0_1px_rgb(255_255_255/0.08),0_20px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-saturate-150"
+            ? "bg-ink/92 shadow-[0_0_0_1px_rgb(255_255_255/0.07)] backdrop-blur-xl"
             : "bg-transparent"
         }`}
       >
@@ -72,7 +72,7 @@ export function Header() {
           <Wordmark />
         </Link>
 
-        <nav aria-label="Principal" className="hidden xl:block">
+        <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {siteConfig.nav.map((item) => {
               const id = item.href.split("#")[1];
@@ -101,25 +101,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/#formulario"
-            className={`hidden rounded-full px-5 py-2.5 text-[0.88rem] font-medium transition-colors duration-300 sm:inline-flex ${
-              wa ? "text-paper ring-1 ring-white/20 ring-inset hover:bg-white/5 hover:ring-white/60" : "bg-lime text-ink hover:bg-paper"
-            }`}
+          <a
+            href={wa ?? "/#formulario"}
+            {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="hidden rounded-full px-5 py-2.5 text-[0.88rem] font-medium whitespace-nowrap text-paper ring-1 ring-white/25 transition-colors duration-300 ring-inset hover:bg-paper hover:text-ink hover:ring-paper sm:inline-flex"
           >
-            Fale com a Caora
-          </Link>
-          {wa && (
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden rounded-full bg-lime px-4 py-2.5 text-[0.82rem] font-medium whitespace-nowrap text-ink transition-colors duration-300 hover:bg-paper min-[360px]:inline-flex sm:px-5 sm:text-[0.88rem]"
-            >
-              Falar no WhatsApp
-              <span className="sr-only"> (abre em nova aba)</span>
-            </a>
-          )}
+            {wa ? "Falar no WhatsApp" : "Fale com a Caora"}
+            {wa && <span className="sr-only"> (abre em nova aba)</span>}
+          </a>
           <button
             ref={toggleRef}
             type="button"
@@ -127,7 +116,7 @@ export function Header() {
             aria-controls="mobile-menu"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             onClick={() => setOpen((v) => !v)}
-            className="relative inline-flex size-11 items-center justify-center rounded-full text-paper ring-1 ring-white/15 xl:hidden"
+            className="relative inline-flex size-11 items-center justify-center rounded-full text-paper ring-1 ring-white/15 lg:hidden"
           >
             <span
               aria-hidden
@@ -149,7 +138,7 @@ export function Header() {
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0 round 28px)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0 round 28px)" }}
             transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-            className="bg-grid-dark fixed inset-x-3 top-[4.75rem] bottom-3 flex flex-col justify-between overflow-y-auto rounded-[28px] bg-ink-2 p-6 shadow-[0_0_0_1px_rgb(255_255_255/0.08)] xl:hidden"
+            className="fixed inset-x-3 top-[4.75rem] bottom-3 flex flex-col justify-between overflow-y-auto rounded-[28px] bg-ink-2 p-6 shadow-[0_0_0_1px_rgb(255_255_255/0.08)] lg:hidden"
           >
             <nav aria-label="Menu móvel">
               <ul className="flex flex-col">

@@ -16,7 +16,7 @@ export function ProjectCard({ project, index, aspect = "aspect-[4/3]" }: { proje
           </span>
           <span
             aria-hidden
-            className="absolute right-4 bottom-4 inline-flex size-12 translate-y-2 items-center justify-center rounded-full bg-lime text-ink opacity-0 transition-all duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100"
+            className="absolute right-4 bottom-4 inline-flex size-12 translate-y-2 items-center justify-center rounded-full bg-paper text-ink opacity-0 transition-all duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-hover:opacity-100"
           >
             <ArrowUpRight className="size-5" />
           </span>
@@ -31,9 +31,9 @@ export function ProjectCard({ project, index, aspect = "aspect-[4/3]" }: { proje
           </div>
         </div>
         <p className="mt-4 max-w-[46ch] leading-relaxed text-slate">{project.summary}</p>
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {project.highlights.slice(0, 3).map((h) => (
-            <li key={h} className="label-mono rounded-full px-3 py-1.5 text-ink/80 ring-1 ring-ink/15">
+        <ul className="mt-5 flex flex-col gap-1.5">
+          {project.highlights.slice(0, 2).map((h) => (
+            <li key={h} className="text-[0.9rem] text-slate before:mr-2 before:text-ink/30 before:content-['—']">
               {h}
             </li>
           ))}

@@ -67,19 +67,6 @@ export const pillars: Pillar[] = [
   },
 ];
 
-/** Capacidades exibidas na faixa contínua (marquee). */
-export const capabilities = [
-  "Sites",
-  "Landing pages",
-  "Agendamento online",
-  "Recepção com IA no WhatsApp",
-  "Lembretes de consulta",
-  "Automações",
-  "Integrações",
-  "Diagnóstico LGPD completo",
-  "Proteção de dados",
-];
-
 /** Projetos fora do cardápio principal, feitos só sob consulta. */
 export const onRequest = "Apps, sistemas sob medida e dashboards";
 

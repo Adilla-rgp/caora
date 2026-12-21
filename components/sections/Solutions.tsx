@@ -2,9 +2,8 @@
 
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
-import { capabilities, onRequest, pillars, type Pillar } from "@/data/solutions";
+import { onRequest, pillars, type Pillar } from "@/data/solutions";
 import { PillarGlyph } from "@/components/graphics/PillarGlyph";
-import { Marquee } from "@/components/ui/Marquee";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -40,7 +39,7 @@ export function Solutions() {
             <SectionLabel index="02">Serviços</SectionLabel>
             <Reveal>
               <h2 id="solucoes-title" className="display mt-8 text-[clamp(2.8rem,8vw,7.5rem)] text-paper">
-                Três serviços. <span className="serif-accent text-lime">Um cuidado.</span>
+                Três serviços. <span className="text-mist">Um cuidado.</span>
               </h2>
             </Reveal>
           </div>
@@ -115,7 +114,7 @@ export function Solutions() {
                   }`}
                 >
                   <div className="min-h-0 overflow-hidden">
-                    <div className="pb-8 md:pl-[4.5rem] lg:h-full lg:rounded-[4px] lg:bg-ink-2 lg:bg-[linear-gradient(to_right,rgb(255_255_255/0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.045)_1px,transparent_1px)] lg:bg-[size:72px_72px] lg:p-10 lg:ring-1 lg:ring-white/10 lg:ring-inset">
+                    <div className="pb-8 md:pl-[4.5rem] lg:h-full lg:rounded-[4px] lg:bg-ink-2 lg:p-10 lg:ring-1 lg:ring-white/10 lg:ring-inset">
                       <div aria-hidden className="hidden lg:block">
                         <div className="flex items-start justify-between gap-6">
                           <p className="label-mono" style={{ color: toneVar[p.tone] }}>
@@ -145,11 +144,6 @@ export function Solutions() {
           {onRequest}: projetos sob consulta.
         </p>
       </div>
-
-      <Marquee
-        items={capabilities}
-        className="border-y border-white/10 py-6 font-display text-[1.6rem] font-medium tracking-[-0.03em] text-paper/70 md:text-[2.2rem]"
-      />
     </section>
   );
 }

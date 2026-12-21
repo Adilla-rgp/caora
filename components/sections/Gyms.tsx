@@ -18,7 +18,7 @@ export function Gyms() {
             </p>
             <Reveal>
               <h2 id="academias-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
-                Sites para academias, CrossFit <span className="serif-accent whitespace-nowrap text-lime">e estúdios</span>
+                Sites para academias, CrossFit <span className="whitespace-nowrap text-mist">e estúdios.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -43,7 +43,7 @@ export function Gyms() {
               delay={i * 0.06}
               className="rounded-[4px] bg-ink p-7 ring-1 ring-white/12 md:p-9"
             >
-              <p className="label-mono text-lime">{String(i + 1).padStart(2, "0")}</p>
+              <p className="label-mono text-mist">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-5 font-display text-[1.6rem] leading-[1.1] font-semibold tracking-[-0.03em] text-paper md:text-[1.9rem]">
                 {c.title}
               </h3>

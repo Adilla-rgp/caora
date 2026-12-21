@@ -96,7 +96,7 @@ export default function SaudePage() {
           </SectionLabel>
           <Reveal>
             <h2 id="problemas-title" className="display mt-8 max-w-[18ch] text-[clamp(2.2rem,5.4vw,4.8rem)]">
-              Três problemas que custam <span className="serif-accent text-slate">pacientes.</span>
+              Três problemas que custam <span className="text-slate">pacientes.</span>
             </h2>
           </Reveal>
           <ol className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
@@ -120,7 +120,7 @@ export default function SaudePage() {
             <SectionLabel index="02">Veja funcionando</SectionLabel>
             <Reveal>
               <h2 id="demo-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
-                21h, quinta-feira. <span className="serif-accent text-lime">Consulta marcada.</span>
+                <span className="text-mist">21h, quinta-feira.</span> Consulta marcada.
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -222,7 +222,7 @@ export default function SaudePage() {
               </SectionLabel>
               <Reveal>
                 <h2 id="lgpd-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)]">
-                  Clínica em Dia com a <span className="serif-accent text-slate">LGPD.</span>
+                  Clínica em dia com a <span className="text-slate">LGPD.</span>
                 </h2>
               </Reveal>
             </div>
@@ -260,13 +260,12 @@ export default function SaudePage() {
 
       {/* Combo */}
       <section aria-labelledby="combo-title" className="relative overflow-hidden bg-ink-2">
-        <div aria-hidden className="bg-grid-dark absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
-        <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 py-24 md:grid-cols-12 md:items-end md:px-10 md:py-32">
+                <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 py-24 md:grid-cols-12 md:items-end md:px-10 md:py-32">
           <div className="md:col-span-7">
             <SectionLabel index="05">Combo</SectionLabel>
             <Reveal>
               <h2 id="combo-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
-                {combo.title} <span className="serif-accent text-lime">funcionam melhor.</span>
+                {combo.title} <span className="text-mist">funcionam melhor.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -288,7 +287,7 @@ export default function SaudePage() {
             <SectionLabel index="06">Perguntas</SectionLabel>
             <Reveal>
               <h2 id="faq-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
-                O que as clínicas <span className="serif-accent text-lime">perguntam.</span>
+                O que as clínicas <span className="text-mist">perguntam.</span>
               </h2>
             </Reveal>
           </div>

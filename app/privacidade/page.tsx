@@ -38,7 +38,7 @@ export default function PrivacidadePage() {
       <div className="mx-auto max-w-[1100px] px-5 pt-32 pb-24 md:px-10 md:pt-44 md:pb-36">
         <p className="label-mono text-slate">Última revisão: {legal.privacyUpdatedAt}</p>
         <h1 className="display mt-6 text-[clamp(2.6rem,7vw,5.5rem)]">
-          Política de <span className="serif-accent text-slate">privacidade.</span>
+          Política de <span className="text-slate">privacidade.</span>
         </h1>
         <p className="mt-8 max-w-[60ch] text-[1.15rem] leading-relaxed">
           Esta página explica, em linguagem direta, quais dados o site da Caora recebe, para quê, com
