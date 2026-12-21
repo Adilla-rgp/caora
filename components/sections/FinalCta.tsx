@@ -24,12 +24,7 @@ export function FinalCta({
   const cta = getPrimaryContact(message);
   return (
     <section aria-labelledby="cta-title" className="on-paper relative overflow-hidden bg-lime text-ink">
-      {/* Trilhos: o mesmo vocabulário gráfico do hero, agora organizado */}
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.18] [background-image:repeating-linear-gradient(to_bottom,transparent_0,transparent_55px,var(--color-ink)_55px,var(--color-ink)_56px)]"
-      />
-      <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-40">
+            <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-40">
         <p className="label-mono flex items-center gap-3">
           <span aria-hidden className="size-1.5 bg-ink" /> {eyebrow}
         </p>

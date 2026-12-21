@@ -17,7 +17,7 @@ export function Projects() {
             </SectionLabel>
             <Reveal>
               <h2 id="projetos-title" className="display mt-8 text-[clamp(2.4rem,6.4vw,6rem)]">
-                Trabalho técnico, <span className="serif-accent text-slate">em produção.</span>
+                Trabalho técnico, <span className="text-slate">em produção.</span>
               </h2>
             </Reveal>
           </div>
@@ -49,12 +49,12 @@ export function Projects() {
 
         {/* Espaço para próximos projetos */}
         <Reveal className="mt-24 md:mt-32">
-          <div className="grid gap-8 rounded-[4px] border border-dashed border-ink/30 p-8 md:grid-cols-12 md:items-center md:p-12">
+          <div className="grid gap-8 border-y border-ink/15 py-10 md:grid-cols-12 md:items-center md:py-14">
             <div className="md:col-span-8">
               <p className="label-mono text-slate">Próximos projetos</p>
               <p className="mt-4 font-display text-[1.7rem] leading-[1.1] font-semibold tracking-[-0.03em] md:text-[2.4rem]">
                 Sites, recepção com IA no WhatsApp, adequação à LGPD.{" "}
-                <span className="serif-accent font-normal text-slate">O próximo case pode ser o seu.</span>
+                <span className="text-slate">O próximo case pode ser o seu.</span>
               </p>
             </div>
             <div className="md:col-span-4 md:flex md:justify-end">

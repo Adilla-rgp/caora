@@ -12,8 +12,8 @@ export function Approach() {
               <SectionLabel index="04">Diferencial</SectionLabel>
               <Reveal>
                 <h2 id="diferencial-title" className="display mt-8 text-[clamp(2.3rem,5vw,4.6rem)] text-paper">
-                  Não começamos pela tecnologia.{" "}
-                  <span className="text-lime">Começamos pelo problema.</span>
+                  <span className="text-mist">Não começamos pela tecnologia.</span>{" "}
+                  Começamos pelo problema.
                 </h2>
               </Reveal>
 

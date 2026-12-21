@@ -55,10 +55,8 @@ export const siteConfig = {
   ] as { label: string; href: string }[],
 
   nav: [
-    { label: "Início", href: "/#inicio" },
     { label: "Serviços", href: "/#solucoes" },
     { label: "Saúde", href: "/saude" },
-    { label: "Academias", href: "/#academias" },
     { label: "Projetos", href: "/#projetos" },
     { label: "Sobre", href: "/#sobre" },
     { label: "Contato", href: "/#contato" },
