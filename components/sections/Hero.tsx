@@ -1,7 +1,7 @@
 import { getPrimaryContact } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { HeroField } from "./HeroField";
 
+/** Abertura: a frase da Caora ocupa a tela, em fundo creme. */
 export function Hero() {
   const cta = getPrimaryContact();
 
@@ -9,69 +9,42 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink"
+      className="on-paper relative flex min-h-svh flex-col bg-paper text-ink"
     >
-      {/* Campo gráfico */}
-      <div className="absolute inset-0 -z-10">
-        <HeroField />
-        <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_100%,var(--color-ink)_20%,transparent_70%)]" />
-      </div>
-
-      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-5 pt-28 pb-8 md:px-10 md:pt-36 md:pb-10">
-        {/* Linha técnica superior */}
-        <div className="label-mono flex animate-fade items-center justify-between text-mist [animation-delay:600ms]">
-          <span className="flex items-center gap-2">
-            <span aria-hidden className="size-1.5 bg-lime" />
-            Estúdio brasileiro
+      <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between px-5 pt-26 pb-8 md:px-10 md:pt-40 md:pb-12">
+        <h1
+          id="hero-title"
+          className="display text-[min(20vw,8rem)] leading-[0.88] md:text-[min(12.9vw,11.7rem)] md:whitespace-nowrap"
+        >
+          <span className="line-mask pb-[0.12em]">
+            <span style={{ animationDelay: "80ms" }}>
+              Bonito <br className="md:hidden" />
+              por fora.
+            </span>
           </span>
-          <span className="hidden sm:inline">Design · Sistemas · Apps · Atendimento 24h</span>
-        </div>
-
-        {/* Headline */}
-        <div className="flex flex-1 flex-col justify-center py-12 md:py-16">
-          <h1
-            id="hero-title"
-            className="display max-w-[16ch] text-[clamp(2.3rem,11.8vw,4.5rem)] md:text-[clamp(4.5rem,9.4vw,9.25rem)] text-paper"
-          >
-            <span className="line-mask">
-              <span style={{ animationDelay: "80ms" }}>Bonito por fora.</span>
+          <span className="line-mask -ml-[0.12em] pt-[0.06em] pb-[0.14em] pl-[0.12em]">
+            <span className="serif-accent text-ink-3" style={{ animationDelay: "200ms" }}>
+              Sólido <br className="md:hidden" />
+              por dentro.
             </span>
-            <span className="line-mask">
-              <span style={{ animationDelay: "180ms" }}>
-                <span className="serif-accent text-lime">Sólido</span> por dentro.
-              </span>
-            </span>
-          </h1>
-        </div>
+          </span>
+        </h1>
 
-        {/* Base do hero */}
-        <div className="grid animate-fade gap-8 [animation-delay:700ms] md:grid-cols-12 md:items-end">
-          <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-mist md:col-span-6 md:text-[1.15rem] lg:col-span-5">
-            Criamos identidades, sites, sistemas e apps.{" "}
-            <span className="text-paper">E levamos ao ar o que você começou com IA.</span>
+        <div className="mt-10 flex animate-fade flex-col gap-6 border-t border-ink/20 pt-6 md:gap-8 md:pt-7 [animation-delay:500ms] md:flex-row md:items-center md:justify-between">
+          <p className="max-w-[42ch] text-[1.1rem] leading-relaxed text-slate md:text-[1.2rem]">
+            Criamos identidades, sites, sistemas e apps. E levamos ao ar o que você começou com IA.
           </p>
-          <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center md:col-span-6 md:justify-end lg:col-span-7">
-            <ButtonLink href={cta.href} external={cta.external}>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-3">
+            <ButtonLink href={cta.href} external={cta.external} variant="ink">
               {cta.label}
             </ButtonLink>
             <a
-              href="#solucoes"
-              className="group inline-flex items-center gap-2 py-2 text-[0.95rem] font-medium text-paper underline decoration-white/30 underline-offset-[6px] transition-colors duration-300 hover:text-lime hover:decoration-lime"
+              href="#projetos"
+              className="py-2 text-[0.98rem] font-medium underline decoration-ink/30 underline-offset-[6px] transition-[text-decoration-color] duration-300 hover:decoration-ink"
             >
-              Ver os serviços
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-1">
-                ↓
-              </span>
+              Ver projetos
             </a>
           </div>
-        </div>
-
-        <div
-          className="label-mono mt-10 hidden animate-fade pr-36 min-[1720px]:pr-0 items-center gap-4 border-t border-white/10 pt-5 text-mist/70 [animation-delay:900ms] md:flex"
-        >
-          <span>Desafio</span>{" "}
-          <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-white/20 to-lime/60" />{" "}
-          <span className="text-lime">Solução</span>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
@@ -28,6 +29,9 @@ const jsonLd = {
   ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
   ...(siteConfig.social.length ? { sameAs: siteConfig.social.map((s) => s.href) } : {}),
 };
+
+/** A barra do navegador no celular acompanha a abertura creme. */
+export const viewport: Viewport = { themeColor: "#f6f1e9" };
 
 export default function Home() {
   return (

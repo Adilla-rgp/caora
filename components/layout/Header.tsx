@@ -15,6 +15,9 @@ export function Header() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const wa = getWhatsAppHref();
+  const solid = scrolled || open;
+  // As aberturas em fundo creme pedem o menu em ameixa até a página rolar.
+  const onLight = !solid && (pathname === "/" || pathname === "/privacidade");
 
   // Aparência do header ao rolar
   useEffect(() => {
@@ -62,17 +65,17 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5 md:pt-4">
       <div
-        className={`mx-auto flex h-14 max-w-[1400px] items-center justify-between rounded-full pr-2 pl-5 transition-[background-color,box-shadow,backdrop-filter] duration-500 md:h-16 md:pl-6 ${
-          scrolled || open
-            ? "bg-ink/92 shadow-[0_0_0_1px_rgb(255_255_255/0.07)] backdrop-blur-xl"
-            : "bg-transparent"
-        }`}
+        className={`mx-auto flex h-14 max-w-[1360px] items-center rounded-full transition-[background-color,box-shadow,backdrop-filter,padding,color] duration-500 md:h-16 ${
+          solid
+            ? "bg-ink/92 pr-2 pl-5 shadow-[0_0_0_1px_rgb(255_255_255/0.07)] backdrop-blur-xl md:pl-6"
+            : "bg-transparent px-2 md:px-5"
+        } ${onLight ? "text-ink" : "text-paper"}`}
       >
-        <Link href="/#inicio" aria-label="Caora — página inicial" className="text-paper" onClick={() => setOpen(false)}>
+        <Link href="/#inicio" aria-label="Caora — página inicial" onClick={() => setOpen(false)}>
           <Wordmark />
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className="ml-auto hidden lg:-mr-3.5 lg:block">
           <ul className="flex items-center gap-1">
             {siteConfig.nav.map((item) => {
               const id = item.href.split("#")[1];
@@ -83,7 +86,7 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive ? "true" : undefined}
                     className={`relative rounded-full px-3.5 py-2 text-[0.9rem] transition-colors duration-300 ${
-                      isActive ? "text-paper" : "text-mist hover:text-paper"
+                      onLight ? "text-ink hover:text-ink-3" : isActive ? "text-paper" : "text-paper/80 hover:text-paper"
                     }`}
                   >
                     {item.label}
@@ -100,15 +103,23 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          {/* No topo, o botão da abertura já faz este papel: o atalho entra ao rolar. */}
+          <div
+            inert={!solid}
+            className={`hidden overflow-hidden transition-[max-width,opacity,margin] duration-500 ease-[var(--ease-out-expo)] sm:block ${
+              solid ? "max-w-[14rem] opacity-100 lg:ml-8" : "max-w-0 opacity-0"
+            }`}
+          >
           <a
             href={wa ?? "/#formulario"}
             {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="hidden rounded-full px-5 py-2.5 text-[0.88rem] font-medium whitespace-nowrap text-paper ring-1 ring-white/25 transition-colors duration-300 ring-inset hover:bg-paper hover:text-ink hover:ring-paper sm:inline-flex"
+            className="inline-flex rounded-full px-5 py-2.5 text-[0.88rem] font-medium whitespace-nowrap text-paper ring-1 ring-white/25 transition-colors duration-300 ring-inset hover:bg-paper hover:text-ink hover:ring-paper focus-visible:-outline-offset-2"
           >
             {wa ? "Falar no WhatsApp" : "Fale com a Caora"}
             {wa && <span className="sr-only"> (abre em nova aba)</span>}
           </a>
+          </div>
           <button
             ref={toggleRef}
             type="button"
@@ -116,7 +127,7 @@ export function Header() {
             aria-controls="mobile-menu"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             onClick={() => setOpen((v) => !v)}
-            className="relative inline-flex size-11 items-center justify-center rounded-full text-paper ring-1 ring-white/15 lg:hidden"
+            className="relative inline-flex size-11 items-center justify-center rounded-full ring-1 ring-current/25 lg:hidden"
           >
             <span
               aria-hidden
