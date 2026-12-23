@@ -33,15 +33,19 @@ function Guides({ d }: { d: Drawing }) {
         <text x={side + 5} y={first.base - first.cap - 12} textAnchor="end" className="fill-lime">
           {px(first.cap)}
         </text>
+        {/* No celular, o compasso ocupa este espaço */}
         {!small && (
-          <>
-            <text x={d.dentro.x} y={under + 28}>
-              Bricolage Grotesque e Instrument Serif são as letras dos nossos títulos.
-            </text>
-            <text x={d.dentro.right} y={under + 28} textAnchor="end" className="fill-lime">
-              {px(d.dentro.width)}
-            </text>
-          </>
+          <text x={d.left} y={first.base - first.cap - 22}>
+            Bricolage Grotesque
+          </text>
+        )}
+        <text x={d.dentro.x} y={under + (small ? 22 : 28)}>
+          {small ? "Bricolage + Instrument" : "Instrument Serif, itálico"}
+        </text>
+        {!small && (
+          <text x={d.dentro.right} y={under + 28} textAnchor="end" className="fill-lime">
+            {px(d.dentro.width)}
+          </text>
         )}
       </g>
     </>
