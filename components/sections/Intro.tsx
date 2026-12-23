@@ -1,4 +1,5 @@
-import { audiences } from "@/data/solutions";
+import { ArrowDown } from "lucide-react";
+import { audiences, pillars } from "@/data/solutions";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
@@ -54,32 +55,38 @@ export function Intro() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-14 border-t border-ink/15 pt-10 md:mt-28 lg:grid-cols-12">
-          <Reveal className="mx-auto w-full max-w-[380px] text-ink lg:col-span-5 lg:mx-0">
-            <ConnectGraphic />
+        <div className="mt-20 grid gap-12 border-t border-ink/15 pt-12 md:mt-28 md:pt-16 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="flex flex-col justify-between gap-12 lg:col-span-4">
+            <div>
+              <h3 className="title-md">
+                Você já disse <span className="serif-accent text-slate">alguma destas?</span>
+              </h3>
+              <p className="mt-6 max-w-[34ch] leading-relaxed text-slate">
+                Construímos para quem se reconhece em uma delas, de qualquer setor, em qualquer lugar do Brasil.
+              </p>
+            </div>
+            <div className="hidden max-w-[300px] lg:block">
+              <ConnectGraphic />
+            </div>
           </Reveal>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="label-mono text-slate">Para quem construímos</p>
-            <ul className="mt-6">
-              {audiences.map((a, i) => (
-                <Reveal
-                  as="li"
-                  key={a}
-                  delay={i * 0.05}
-                  y={16}
-                  className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-4"
-                >
-                  <span className="font-display text-[1.35rem] leading-[1.2] font-medium tracking-[-0.025em] md:text-[1.6rem]">
-                    {a}
-                  </span>
-                  <span className="label-mono shrink-0 text-slate">{String(i + 1).padStart(2, "0")}</span>
+          <ul className="border-t border-ink lg:col-span-7 lg:col-start-6">
+            {audiences.map((a, i) => {
+              const service = pillars.find((p) => p.id === a.service);
+              return (
+                <Reveal as="li" key={a.service} delay={i * 0.05} y={16} className="border-b border-ink/20">
+                  <a href={`#servico-${a.service}`} className="group block py-7 md:py-9">
+                    <span className="block max-w-[24ch] font-display text-[1.7rem] leading-[1.08] font-semibold tracking-[-0.035em] text-balance transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2 md:text-[2.5rem]">
+                      {a.phrase}
+                    </span>
+                    <span className="mt-4 flex items-center gap-2 text-[1rem] text-slate transition-colors duration-300 group-hover:text-ink">
+                      {service?.title}
+                      <ArrowDown aria-hidden className="size-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-1" />
+                    </span>
+                  </a>
                 </Reveal>
-              ))}
-            </ul>
-            <p className="mt-6 text-slate">
-              De qualquer setor, em qualquer lugar do Brasil.
-            </p>
-          </div>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

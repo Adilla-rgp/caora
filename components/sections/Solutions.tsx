@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { pillars, type Pillar } from "@/data/solutions";
@@ -31,6 +31,18 @@ function ServiceList({ pillar }: { pillar: Pillar }) {
 export function Solutions() {
   const [active, setActive] = useState(0);
   const uid = useId();
+
+  // Links como #servico-design abrem o serviço certo
+  useEffect(() => {
+    const onHash = () => {
+      const i = pillars.findIndex((p) => window.location.hash === `#servico-${p.id}`);
+      if (i >= 0) setActive(i);
+    };
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
   const total = String(pillars.length).padStart(2, "0");
 
   return (
@@ -67,8 +79,9 @@ export function Solutions() {
                 style={{ ["--glyph-tone" as string]: toneVar[p.tone] }}
               >
                 <h3
-                  className={`lg:col-start-1 lg:border-t lg:border-white/12 ${i === pillars.length - 1 ? "lg:border-b" : ""}`}
-                  style={{ gridRowStart: i + 1 }}
+                  id={`servico-${p.id}`}
+                  className={`scroll-mt-28 lg:scroll-mt-[calc(8rem+var(--ordem)*7rem)] lg:col-start-1 lg:border-t lg:border-white/12 ${i === pillars.length - 1 ? "lg:border-b" : ""}`}
+                  style={{ gridRowStart: i + 1, ["--ordem" as string]: i }}
                 >
                   <button
                     type="button"

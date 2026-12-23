@@ -75,10 +75,13 @@ export const pillars: Pillar[] = [
   },
 ];
 
-/** Situações em que a Caora ajuda (seção "Como pensamos"). */
-export const audiences = [
-  "Quem criou um app com IA e quer publicar",
-  "Quem precisa de marca e site",
-  "Quem já não cabe na planilha",
-  "Quem recebe mais mensagens do que consegue responder",
+/**
+ * Frases que o cliente reconhece (seção "Para quem construímos"). São situações,
+ * não depoimentos: não coloque aspas nem nome de pessoa.
+ */
+export const audiences: { phrase: string; service: PillarId }[] = [
+  { phrase: "Meu app funciona, mas ainda não tenho coragem de divulgar.", service: "prototipo" },
+  { phrase: "Meu trabalho é melhor do que o meu site.", service: "design" },
+  { phrase: "Se aquela planilha sumir, a empresa para.", service: "sistemas" },
+  { phrase: "Quando eu respondo, o cliente já fechou com outro.", service: "atendimento" },
 ];
