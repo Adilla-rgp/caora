@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Check, Plus } from "lucide-react";
 import { getPrimaryContact, siteConfig } from "@/config/site";
 import { clinicFaq, clinicProblems, clinicPrivacy, reception, showPrices } from "@/data/saude";
-import { HeroField } from "@/components/sections/HeroField";
 import { WhatsAppDemo } from "@/components/sections/WhatsAppDemo";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -22,6 +21,9 @@ export const metadata: Metadata = {
     url: "/saude",
   },
 };
+
+/** A barra do navegador no celular acompanha a abertura creme. */
+export const viewport: Viewport = { themeColor: "#f6f1e9" };
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -44,44 +46,43 @@ export default function SaudePage() {
       />
 
       {/* Hero */}
-      <section aria-labelledby="saude-title" className="relative isolate overflow-hidden bg-ink">
-        <div className="absolute inset-0 -z-10">
-          <HeroField />
-          <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_0%_100%,var(--color-ink)_25%,transparent_75%)]" />
-        </div>
-        <div className="mx-auto max-w-[1400px] px-5 pt-32 pb-20 md:px-10 md:pt-44 md:pb-28">
-          <p className="label-mono flex animate-fade items-center gap-2 text-mist [animation-delay:500ms]">
-            <span aria-hidden className="size-1.5 bg-lime" />
-            Atendimento personalizado 24h · Clínicas e consultórios
-          </p>
+      <section
+        aria-labelledby="saude-title"
+        className="on-paper relative flex min-h-svh flex-col bg-paper text-ink"
+      >
+        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-between px-5 pt-26 pb-8 md:px-10 md:pt-40 md:pb-12">
           <h1
             id="saude-title"
-            className="display mt-10 max-w-[18ch] text-[clamp(2.2rem,9.5vw,4rem)] text-paper md:text-[clamp(4rem,7.4vw,7rem)]"
+            className="display text-[min(12.6vw,5.5rem)] leading-[0.92] md:text-[min(7.9vw,7.2rem)] md:whitespace-nowrap"
           >
-            <span className="line-mask">
+            <span className="line-mask -ml-[0.12em] pb-[0.18em] pl-[0.12em]">
               <span style={{ animationDelay: "80ms" }}>
-                Sua clínica respondendo{" "}
-                <span className="serif-accent text-lime">24 horas,</span>
+                Sua clínica <br className="md:hidden" />
+                respondendo <br />
+                24 horas, <br className="md:hidden" />
+                <span className="serif-accent text-ink-3">
+                  com os dados <br />
+                  dos pacientes <br className="md:hidden" />
+                  bem cuidados.
+                </span>
               </span>
             </span>
-            <span className="line-mask">
-              <span style={{ animationDelay: "200ms" }}>com os dados dos pacientes bem cuidados.</span>
-            </span>
           </h1>
-          <div className="mt-12 grid animate-fade gap-8 [animation-delay:650ms] md:grid-cols-12 md:items-end">
-            <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-mist md:col-span-6 md:text-[1.15rem]">
+
+          <div className="mt-10 flex animate-fade flex-col gap-6 border-t border-ink/20 pt-6 [animation-delay:500ms] md:flex-row md:items-center md:justify-between md:gap-8 md:pt-7">
+            <p className="max-w-[46ch] text-[1.1rem] leading-relaxed text-pretty text-slate md:text-[1.2rem]">
               Uma IA que responde no WhatsApp, agenda e lembra consultas a qualquer hora, e chama a
               equipe quando o assunto pede uma pessoa.
             </p>
-            <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center md:col-span-6 md:justify-end">
-              <ButtonLink href={cta.href} external={cta.external}>
+            <div className="flex shrink-0 flex-wrap items-center gap-x-7 gap-y-3">
+              <ButtonLink href={cta.href} external={cta.external} variant="ink">
                 {cta.label}
               </ButtonLink>
               <a
                 href="#pacotes"
-                className="py-2 text-[0.95rem] font-medium text-paper underline decoration-white/30 underline-offset-[6px] transition-colors duration-300 hover:text-lime hover:decoration-lime"
+                className="py-2 text-[0.98rem] font-medium underline decoration-ink/30 underline-offset-[6px] transition-[text-decoration-color] duration-300 hover:decoration-ink"
               >
-                Ver os pacotes ↓
+                Ver os pacotes
               </a>
             </div>
           </div>

@@ -17,7 +17,7 @@ export function Header() {
   const wa = getWhatsAppHref();
   const solid = scrolled || open;
   // As aberturas em fundo creme pedem o menu em ameixa até a página rolar.
-  const onLight = !solid && (pathname === "/" || pathname === "/privacidade");
+  const onLight = !solid && ["/", "/saude", "/privacidade"].includes(pathname);
 
   // Aparência do header ao rolar
   useEffect(() => {
