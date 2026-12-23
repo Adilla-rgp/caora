@@ -1,14 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { Hero } from "@/components/sections/Hero";
-import { Intro } from "@/components/sections/Intro";
-import { Solutions } from "@/components/sections/Solutions";
-import { TechSheet } from "@/components/sections/TechSheet";
-import { Projects } from "@/components/sections/Projects";
-import { Approach } from "@/components/sections/Approach";
-import { Process } from "@/components/sections/Process";
-import { About } from "@/components/sections/About";
-import { FinalCta } from "@/components/sections/FinalCta";
-import { Contact } from "@/components/sections/Contact";
+import { HomeSections } from "@/components/sections/HomeSections";
 
 const phoneDigits = siteConfig.contact.whatsapp.number.replace(/\D/g, "");
 
@@ -37,15 +29,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Hero />
-      <Intro />
-      <Solutions />
-      <TechSheet />
-      <Projects />
-      <Approach />
-      <Process />
-      <About />
-      <FinalCta />
-      <Contact />
+      <HomeSections />
     </>
   );
 }

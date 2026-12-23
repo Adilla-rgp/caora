@@ -136,6 +136,30 @@
     background-size: 72px 72px;
   }
 
+  /* Abertura: divisória entre a página pronta e a estrutura */
+  .inside-out {
+    --corte: 50%;
+  }
+  .inside-out-layer {
+    clip-path: inset(0 0 0 var(--corte));
+    animation: corte-camada 1.8s var(--ease-in-out-quart) 0.5s backwards;
+  }
+  .inside-out-line {
+    left: var(--corte);
+    animation: corte-linha 1.8s var(--ease-in-out-quart) 0.5s backwards;
+  }
+  @media (min-width: 768px) {
+    .inside-out {
+      --corte: 73.4%;
+    }
+  }
+  @keyframes corte-camada {
+    from { clip-path: inset(0 0 0 100%); }
+  }
+  @keyframes corte-linha {
+    from { left: 100%; }
+  }
+
   /* Linhas do headline do hero — máscara para a animação de subida */
   .line-mask {
     display: block;
