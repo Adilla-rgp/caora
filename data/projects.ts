@@ -75,7 +75,7 @@ export const projects: Project[] = [
     ],
     role: "Identidade, peças em 3D, textos, design e código.",
     credits: "",
-    url: "",
+    url: "https://barro-seven.vercel.app/",
     techSheet: "/projetos/barro/ficha-tecnica.pdf",
     images: [
       shot("barro", 1, "Abertura do site da Barro, com o título Feito à mão, sem pressa ao lado de um vaso de barro com duas faixas claras."),
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     ],
     role: "Identidade, fachada em 3D, textos, design e código.",
     credits: "",
-    url: "",
+    url: "https://varanda.vercel.app/",
     techSheet: "/projetos/varanda/ficha-tecnica.pdf",
     images: [
       shot("varanda", 1, "Abertura do site da Varanda à noite, com o título A luz fica acesa, uma parede de cobogós iluminada e o relógio em 21h14."),
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     ],
     role: "As duas versões do app, auditoria, redesenho, correções e testes.",
     credits: "",
-    url: "",
+    url: "https://soneca-eight.vercel.app/",
     techSheet: "/projetos/soneca/ficha-tecnica.pdf",
     images: [
       shot("soneca", 1, "Página do Soneca com o título Funcionava. E estava aberto, e dois celulares com a primeira versão e a versão refeita do app."),
