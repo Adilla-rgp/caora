@@ -65,7 +65,8 @@ export type Project = {
   chapters: ProjectChapter[];
   /** Identidade própria do projeto. */
   palette: { name: string; hex: string }[];
-  typefaces: string;
+  /** Nome da letra dos títulos e da letra dos textos. */
+  typefaces: { titles: string; text: string };
   /** Números tirados da ficha técnica. */
   facts: { value: string; label: string }[];
   /** O que a Caora fez no projeto. */
@@ -112,7 +113,7 @@ export const projects: Project[] = [
     phones: [
       phone("barro", 1, "Abertura da Barro no celular, com um vaso claro de faixas cor de barro."),
       phone("barro", 2, "Prateleira da Barro no celular, com um vaso e um vaso alto na mesma escala."),
-      phone("barro", 3, "Encomenda da Barro no celular, com o desenho da peça acima dos controles."),
+      phone("barro", 4, "Encomenda da Barro no celular, com o desenho da peça acima dos controles."),
     ],
     chapters: [
       {
@@ -137,7 +138,7 @@ export const projects: Project[] = [
       { name: "Creme", hex: "#f6f1e9" },
       { name: "Tinta", hex: "#1e0f33" },
     ],
-    typefaces: "Instrument Serif e Geist",
+    typefaces: { titles: "Instrument Serif", text: "Geist" },
     facts: [
       { value: "1,2 s", label: "para o conteúdo principal aparecer, em celular simulado" },
       { value: "0", label: "cookies" },
@@ -200,7 +201,7 @@ export const projects: Project[] = [
       { name: "Luz", hex: "#ffc562" },
       { name: "Cal", hex: "#fbf3e4" },
     ],
-    typefaces: "Funnel Display e Figtree",
+    typefaces: { titles: "Funnel Display", text: "Figtree" },
     facts: [
       { value: "14 mil", label: "mensagens aleatórias de teste, sem erro na agenda" },
       { value: "1,2 s", label: "para o conteúdo principal aparecer, em celular simulado" },
@@ -229,13 +230,13 @@ export const projects: Project[] = [
     phones: [
       phone("soneca", 2, "Tela inicial da versão refeita, com a próxima estadia do pet em destaque."),
       phone("soneca", 1, "Tela de entrada da versão refeita, com o título Pode viajar. Aqui se dorme bem."),
-      phone("soneca", 3, "Reserva na versão refeita, com datas escolhidas e o total de três noites."),
+      phone("soneca", 4, "Reserva na versão refeita, com datas escolhidas e o total de três noites."),
     ],
     chapters: [
       {
         title: "O mesmo pedido, duas respostas",
         text: "Os testes da auditoria viraram botões. Na primeira versão, trocar um número abre a reserva de outra pessoa. Na refeita, não.",
-        media: clip("soneca", "testes", "O número da reserva é trocado: a primeira versão mostra dados fictícios de outra cliente e a refeita recusa. Depois, um preço falso é aceito pela primeira e ignorado pela segunda."),
+        media: clip("soneca", "dois-testes", "O número da reserva é trocado: a primeira versão mostra dados fictícios de outra cliente e a refeita recusa. Depois, um preço falso é aceito pela primeira e ignorado pela segunda."),
       },
       {
         title: "De protótipo a produto",
@@ -250,8 +251,8 @@ export const projects: Project[] = [
       },
       {
         title: "A lista completa, sem esconder",
-        text: "Cada falha aparece com o resultado antes e depois. A página também mostra o que ainda falta para receber clientes de verdade.",
-        media: { type: "image", image: asset("soneca", "3", 1600, 1000, "Lista com o que a auditoria encontrou, com o resultado de cada teste antes e depois.") },
+        text: "Aqui estão quatro das doze falhas. No site, cada uma aparece com o resultado antes e depois. A página também mostra o que ainda falta para receber clientes de verdade.",
+        media: { type: "image", image: asset("soneca", "auditoria", 1920, 1253, "Quatro das doze falhas que a auditoria encontrou, com o resultado de cada teste antes e depois.") },
       },
     ],
     palette: [
@@ -260,7 +261,7 @@ export const projects: Project[] = [
       { name: "Gema", hex: "#ffd23f" },
       { name: "Branco", hex: "#ffffff" },
     ],
-    typefaces: "Gabarito e Geist",
+    typefaces: { titles: "Gabarito", text: "Geist" },
     facts: [
       { value: "12", label: "falhas testadas de novo na versão refeita, e nenhuma se repetiu" },
       { value: "0", label: "falhas no teste automático de acessibilidade nas telas do app" },

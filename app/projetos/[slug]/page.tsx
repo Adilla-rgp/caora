@@ -193,7 +193,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
               <h2 id="identidade-title" className="title-sm">
                 Identidade
               </h2>
-              <p className="mt-5 text-slate">Letras: {project.typefaces}.</p>
+              <p className="mt-5 text-slate">Os títulos usam a letra {project.typefaces.titles}. Os textos, a {project.typefaces.text}.</p>
             </Reveal>
             <Reveal className="lg:col-span-8" delay={0.1}>
               <ul className="flex flex-wrap overflow-hidden rounded-[4px] ring-1 ring-ink/15">
