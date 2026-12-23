@@ -15,12 +15,12 @@ export function Process() {
   return (
     <section aria-labelledby="processo-title" className="on-paper bg-paper text-ink">
       <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-        <SectionLabel index="05" tone="light">
+        <SectionLabel index="06" tone="light">
           Processo
         </SectionLabel>
         <Reveal>
-          <h2 id="processo-title" className="display mt-8 max-w-[16ch] text-[clamp(2.4rem,6vw,5.6rem)]">
-            Prazo fechado, preço fechado, <span className="text-slate">resultado medido.</span>
+          <h2 id="processo-title" className="title-lg mt-8 max-w-[16ch]">
+            Prazo fechado, preço fechado, <span className="serif-accent text-slate">resultado medido.</span>
           </h2>
         </Reveal>
 
@@ -42,7 +42,7 @@ export function Process() {
               <span aria-hidden className="absolute top-1 left-0 size-[15px] border border-ink bg-paper lg:top-0">
                 <span className="absolute inset-[3px] bg-ink" />
               </span>
-              <p className="font-display text-[4.5rem] leading-none font-semibold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--color-ink)] md:text-[5.5rem]">
+              <p className="font-display text-[4.5rem] leading-none font-semibold tracking-[-0.06em] text-ink md:text-[5.5rem]">
                 {s.index}
               </p>
               <h3 className="mt-3 font-display text-[1.7rem] font-semibold tracking-[-0.03em] md:text-[2rem]">

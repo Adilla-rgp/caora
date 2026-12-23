@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/site";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
 import { Solutions } from "@/components/sections/Solutions";
-import { Gyms } from "@/components/sections/Gyms";
+import { TechSheet } from "@/components/sections/TechSheet";
 import { Projects } from "@/components/sections/Projects";
 import { Approach } from "@/components/sections/Approach";
 import { Process } from "@/components/sections/Process";
@@ -21,8 +21,6 @@ const jsonLd = {
   slogan: siteConfig.tagline,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "São Luís",
-    addressRegion: "MA",
     addressCountry: "BR",
   },
   areaServed: { "@type": "Country", name: "Brasil" },
@@ -41,7 +39,7 @@ export default function Home() {
       <Hero />
       <Intro />
       <Solutions />
-      <Gyms />
+      <TechSheet />
       <Projects />
       <Approach />
       <Process />

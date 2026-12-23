@@ -49,7 +49,7 @@ function Typing() {
 }
 
 /**
- * Simulação animada de uma conversa com a recepção com IA.
+ * Simulação animada de uma conversa com o atendimento 24h.
  * Começa quando entra na tela; com movimento reduzido, mostra a conversa inteira.
  * Leitores de tela recebem a transcrição completa em texto.
  */
@@ -83,7 +83,7 @@ export function WhatsAppDemo() {
       <ol className="sr-only">
         {demoChat.map((s, i) => (
           <li key={i}>
-            {s.from === "divider" ? s.text : `${s.from === "patient" ? "Paciente" : "Recepção com IA"}, ${s.time}: ${s.text}`}
+            {s.from === "divider" ? s.text : `${s.from === "patient" ? "Paciente" : "Atendimento"}, ${s.time}: ${s.text}`}
           </li>
         ))}
       </ol>

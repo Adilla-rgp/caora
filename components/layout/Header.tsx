@@ -189,7 +189,7 @@ export function Header() {
                   <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               )}
-              <p className="label-mono text-center text-mist">Sites · IA no WhatsApp · LGPD</p>
+              <p className="label-mono text-center text-mist">Design · Sistemas · Apps · Atendimento 24h</p>
             </m.div>
           </m.div>
         )}

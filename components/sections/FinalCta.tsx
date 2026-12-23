@@ -12,13 +12,13 @@ type Props = {
 };
 
 export function FinalCta({
-  eyebrow = "Vamos começar",
+  eyebrow = "Novos projetos",
   title = (
     <>
       Seu próximo projeto pode começar <span className="serif-accent">aqui.</span>
     </>
   ),
-  text = "Conte como o seu negócio atende hoje. Em uma conversa curta, dizemos o que dá para melhorar, em quanto tempo e por quanto.",
+  text = "Conte o que você quer criar ou o que já começou. O primeiro passo é um diagnóstico grátis, em 1 página.",
   message,
 }: Props) {
   const cta = getPrimaryContact(message);

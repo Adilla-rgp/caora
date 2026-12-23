@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getPrimaryContact } from "@/config/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroField } from "./HeroField";
@@ -23,9 +22,9 @@ export function Hero() {
         <div className="label-mono flex animate-fade items-center justify-between text-mist [animation-delay:600ms]">
           <span className="flex items-center gap-2">
             <span aria-hidden className="size-1.5 bg-lime" />
-            Estúdio técnico · São Luís
+            Estúdio brasileiro
           </span>
-          <span className="hidden sm:inline">Sites · IA no WhatsApp · LGPD</span>
+          <span className="hidden sm:inline">Design · Sistemas · Apps · Atendimento 24h</span>
         </div>
 
         {/* Headline */}
@@ -48,22 +47,22 @@ export function Hero() {
         {/* Base do hero */}
         <div className="grid animate-fade gap-8 [animation-delay:700ms] md:grid-cols-12 md:items-end">
           <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-mist md:col-span-6 md:text-[1.15rem] lg:col-span-5">
-            Sites, atendimento com IA no WhatsApp e LGPD para negócios que atendem pessoas.{" "}
-            <span className="text-paper">Começando pela saúde.</span>
+            Criamos identidades, sites, sistemas e apps.{" "}
+            <span className="text-paper">E levamos ao ar o que você começou com IA.</span>
           </p>
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center md:col-span-6 md:justify-end lg:col-span-7">
             <ButtonLink href={cta.href} external={cta.external}>
               {cta.label}
             </ButtonLink>
-            <Link
-              href="/saude"
+            <a
+              href="#solucoes"
               className="group inline-flex items-center gap-2 py-2 text-[0.95rem] font-medium text-paper underline decoration-white/30 underline-offset-[6px] transition-colors duration-300 hover:text-lime hover:decoration-lime"
             >
-              Sou de uma clínica
-              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
-                →
+              Ver os serviços
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-y-1">
+                ↓
               </span>
-            </Link>
+            </a>
           </div>
         </div>
 

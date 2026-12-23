@@ -29,7 +29,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function PrivacidadePage() {
   const { legal, contact } = siteConfig;
   const privacyEmail = legal.privacyEmail || contact.email;
-  const controller = [legal.controller || siteConfig.name, legal.cnpj && `CNPJ ${legal.cnpj}`]
+  const controller = [legal.controller ? `${legal.controller}, em nome da ${siteConfig.name}` : siteConfig.name, legal.cnpj && `CNPJ ${legal.cnpj}`]
     .filter(Boolean)
     .join(", ");
 
@@ -38,7 +38,7 @@ export default function PrivacidadePage() {
       <div className="mx-auto max-w-[1100px] px-5 pt-32 pb-24 md:px-10 md:pt-44 md:pb-36">
         <p className="label-mono text-slate">Última revisão: {legal.privacyUpdatedAt}</p>
         <h1 className="display mt-6 text-[clamp(2.6rem,7vw,5.5rem)]">
-          Política de <span className="text-slate">privacidade.</span>
+          Política de <span className="serif-accent text-slate">privacidade.</span>
         </h1>
         <p className="mt-8 max-w-[60ch] text-[1.15rem] leading-relaxed">
           Esta página explica, em linguagem direta, quais dados o site da Caora recebe, para quê, com
@@ -49,7 +49,7 @@ export default function PrivacidadePage() {
         <div className="mt-16">
           <Section title="Quem é o responsável">
             <p>
-              O controlador dos dados tratados neste site é {controller}, com sede em São Luís (MA).
+              Quem responde pelos dados tratados neste site é {controller}, em São Luís (MA).
             </p>
           </Section>
 

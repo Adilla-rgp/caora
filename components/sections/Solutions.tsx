@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
+import Link from "next/link";
 import { Plus } from "lucide-react";
-import { onRequest, pillars, type Pillar } from "@/data/solutions";
+import { pillars, type Pillar } from "@/data/solutions";
 import { PillarGlyph } from "@/components/graphics/PillarGlyph";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/ui/Reveal";
@@ -11,6 +12,7 @@ const toneVar: Record<Pillar["tone"], string> = {
   lime: "var(--color-lime)",
   lilac: "var(--color-lilac)",
   sand: "var(--color-sand)",
+  cream: "var(--color-paper)",
 };
 
 function ServiceList({ pillar }: { pillar: Pillar }) {
@@ -38,15 +40,14 @@ export function Solutions() {
           <div className="md:col-span-8">
             <SectionLabel index="02">Serviços</SectionLabel>
             <Reveal>
-              <h2 id="solucoes-title" className="display mt-8 text-[clamp(2.8rem,8vw,7.5rem)] text-paper">
-                Três serviços. <span className="text-mist">Um cuidado.</span>
+              <h2 id="solucoes-title" className="title-lg mt-8 text-paper">
+                O que se vê <span className="serif-accent inline-block text-mist">e o que sustenta.</span>
               </h2>
             </Reveal>
           </div>
           <Reveal className="md:col-span-4" delay={0.1}>
             <p className="max-w-[36ch] leading-relaxed text-mist">
-              Para qualquer negócio que atende pessoas: ser encontrado, responder na hora e cuidar
-              bem dos dados de quem confia em você.
+              Quatro frentes, para qualquer negócio. Todo projeto digital sai com ficha técnica.
             </p>
           </Reveal>
         </div>
@@ -55,7 +56,7 @@ export function Solutions() {
           Cada serviço aparece uma única vez no HTML. No celular o painel abre abaixo do
           título; no desktop os painéis ocupam a mesma célula, na coluna da direita.
         */}
-        <ul className="mt-16 md:mt-24 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-12">
+        <ul className="mt-16 md:mt-24 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_auto_auto_1fr] lg:gap-x-12">
           {pillars.map((p, i) => {
             const isActive = i === active;
             const panelId = `${uid}-panel-${p.id}`;
@@ -93,7 +94,10 @@ export function Solutions() {
                       >
                         {p.title}
                       </span>{" "}
-                      <span className="label-mono mt-2 block text-mist">{p.kicker}</span>
+                      <span className="label-mono mt-2 block text-mist">
+                        {p.featured && <span className="mr-2 inline-block bg-lime px-1.5 py-0.5 text-ink">Destaque</span>}
+                        {p.kicker}
+                      </span>
                     </span>
                     <Plus
                       aria-hidden
@@ -109,7 +113,7 @@ export function Solutions() {
 
                 <div
                   id={panelId}
-                  className={`grid transition-[grid-template-rows,opacity,visibility,translate] duration-500 ease-[var(--ease-out-expo)] lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:grid-rows-[1fr] ${
+                  className={`grid transition-[grid-template-rows,opacity,visibility,translate] duration-500 ease-[var(--ease-out-expo)] lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:grid-rows-[1fr] ${
                     isActive ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0 lg:translate-y-4"
                   }`}
                 >
@@ -132,6 +136,14 @@ export function Solutions() {
                       <div className="mt-6 lg:mt-8">
                         <ServiceList pillar={p} />
                       </div>
+                      {p.link && (
+                        <Link
+                          href={p.link.href}
+                          className="mt-7 inline-block py-1 text-[0.98rem] font-medium text-paper underline decoration-white/30 underline-offset-[6px] transition-colors duration-300 hover:text-lime hover:decoration-lime"
+                        >
+                          {p.link.label} <span aria-hidden>→</span>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -140,9 +152,6 @@ export function Solutions() {
           })}
         </ul>
 
-        <p className="mt-14 max-w-[60ch] text-[0.95rem] leading-relaxed text-mist">
-          {onRequest}: projetos sob consulta.
-        </p>
       </div>
     </section>
   );

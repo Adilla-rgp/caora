@@ -1,3 +1,5 @@
+import { publishedProjects } from "@/data/projects";
+
 /**
  * Configuração central da Caora.
  *
@@ -12,23 +14,23 @@ export const siteConfig = {
   /** URL pública (sem barra no final). Usada em SEO, sitemap e Open Graph. Troque quando o domínio próprio estiver no ar. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://caora.vercel.app",
   locale: "pt_BR",
-  title: "Caora — Sites, IA no WhatsApp e LGPD para negócios",
+  title: "Caora — Estúdio brasileiro de design e tecnologia",
   description:
-    "Estúdio técnico de São Luís: sites que trazem cliente, atendimento com IA no WhatsApp e LGPD na prática. Especialidade em clínicas e consultórios.",
+    "Identidades, sites, sistemas, apps e atendimento 24h. Criou com IA? A gente deixa pronto para usar, com ficha técnica do que foi testado.",
   tagline: "Bonito por fora. Sólido por dentro.",
   shortDescription:
-    "Estúdio técnico com bom gosto. Sites, atendimento com IA no WhatsApp e LGPD para negócios que atendem pessoas, com especialidade em saúde.",
+    "Estúdio brasileiro de design e tecnologia. Identidades, sites, sistemas, apps e atendimento personalizado 24h.",
 
   contact: {
     /** E-mail comercial público. Ex.: "contato@caora.com.br" */
-    email: "",
+    email: "caorastudio@gmail.com",
     whatsapp: {
       /** Número no formato internacional, apenas dígitos. Ex.: "5511999999999" */
       number: "5598983494118",
       /** Mensagem inicial sugerida ao abrir a conversa. */
       message: "Olá! Vim pelo site da Caora e quero um diagnóstico grátis.",
       /** Mensagem usada nos CTAs da página /saude. */
-      clinicMessage: "Olá! Tenho uma clínica e quero saber da recepção com IA.",
+      clinicMessage: "Olá! Tenho uma clínica e quero saber do atendimento 24h.",
     },
   },
 
@@ -38,26 +40,27 @@ export const siteConfig = {
    */
   legal: {
     /** Razão social ou nome do responsável. Ex.: "Caora Tecnologia Ltda." */
-    controller: "",
+    controller: "Ádilla",
     /** CNPJ (ou deixe vazio). Ex.: "00.000.000/0001-00" */
     cnpj: "",
     /** E-mail para pedidos de titulares (LGPD). Vazio = usa contact.email. */
     privacyEmail: "",
     /** Data da última revisão da política (texto livre). */
-    privacyUpdatedAt: "12 de dezembro de 2026",
+    privacyUpdatedAt: "23 de dezembro de 2026",
   },
 
   /** Redes sociais — adicione somente perfis reais. Itens sem URL não são exibidos. */
   social: [
     // { label: "LinkedIn", href: "https://www.linkedin.com/company/..." },
-    // { label: "Instagram", href: "https://www.instagram.com/..." },
+    { label: "Instagram", href: "https://www.instagram.com/caorastudio" },
     // { label: "GitHub", href: "https://github.com/..." },
   ] as { label: string; href: string }[],
 
   nav: [
     { label: "Serviços", href: "/#solucoes" },
-    { label: "Saúde", href: "/saude" },
-    { label: "Projetos", href: "/#projetos" },
+    { label: "Ficha técnica", href: "/#ficha" },
+    // O item só aparece enquanto houver projeto publicado na vitrine.
+    ...(publishedProjects.length > 0 ? [{ label: "Projetos", href: "/#projetos" }] : []),
     { label: "Sobre", href: "/#sobre" },
     { label: "Contato", href: "/#contato" },
   ],

@@ -43,7 +43,7 @@ export default function OpengraphImage() {
           <span style={{ color: "#d7f26b" }}>Sólido por dentro.</span>
         </div>
         <div style={{ display: "flex", fontSize: 22, color: "#aba0c4", letterSpacing: 2, textTransform: "uppercase" }}>
-          Sites · IA no WhatsApp · LGPD
+          Design · Sistemas · Apps · Atendimento 24h
         </div>
       </div>
     ),

@@ -93,6 +93,28 @@
     font-variation-settings: "wdth" 100;
   }
 
+  /* Três tamanhos de título de seção, para o site inteiro */
+  .title-lg,
+  .title-md,
+  .title-sm {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .title-lg {
+    font-size: clamp(2.6rem, 6.2vw, 5.75rem);
+    line-height: 0.97;
+  }
+  .title-md {
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    line-height: 1;
+  }
+  .title-sm {
+    font-size: clamp(1.8rem, 3vw, 2.75rem);
+    line-height: 1.05;
+  }
+
   .serif-accent {
     font-family: var(--font-serif);
     font-style: italic;
