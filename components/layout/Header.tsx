@@ -16,8 +16,8 @@ export function Header() {
   const pathname = usePathname();
   const wa = getWhatsAppHref();
   const solid = scrolled || open;
-  // Abertura em fundo claro: o menu começa em ameixa. Sai junto com /previa.
-  const onLight = pathname === "/previa/2" && !solid;
+  // As aberturas em fundo creme pedem o menu em ameixa até a página rolar.
+  const onLight = !solid && (pathname === "/" || pathname === "/privacidade");
 
   // Aparência do header ao rolar
   useEffect(() => {
