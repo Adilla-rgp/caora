@@ -123,7 +123,7 @@ export const projects: Project[] = [
     context: "Um app fictício de hotel para pets que já aceitava reservas, mas mostrava os dados de qualquer cliente.",
     problem: "O que muda entre um app que funciona na tela de quem criou e um app pronto para outras pessoas?",
     solution:
-      "Montamos as duas versões para este estudo e colocamos na primeira doze falhas comuns em protótipos. Depois refizemos o app e repetimos os mesmos testes. Quatro deles podem ser feitos na própria página.",
+      "Montamos as duas versões para este estudo e colocamos na primeira doze falhas comuns em protótipos. Depois refizemos o app e repetimos os mesmos testes. Quatro deles podem ser feitos na própria página. No ar está uma demonstração, que roda no navegador.",
     highlights: [
       "Doze falhas testadas antes e depois",
       "Telas redesenhadas para o celular",
