@@ -1,8 +1,7 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
-import { ProjectCover } from "./ProjectCover";
 
-/** Usa a primeira imagem real do projeto; sem imagens, exibe a capa abstrata. */
+/** Capa do projeto: a primeira imagem da lista. */
 export function ProjectMedia({
   project,
   priority = false,
@@ -13,17 +12,8 @@ export function ProjectMedia({
   sizes?: string;
 }) {
   const img = project.images[0];
-  if (img) {
-    return (
-      <Image
-        src={img.src}
-        alt={img.alt}
-        fill
-        sizes={sizes}
-        priority={priority}
-        className="object-cover"
-      />
-    );
-  }
-  return <ProjectCover variant={project.cover} />;
+  if (!img) return null;
+  return (
+    <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+  );
 }

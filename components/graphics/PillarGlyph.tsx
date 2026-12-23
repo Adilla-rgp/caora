@@ -12,7 +12,7 @@ export function PillarGlyph({ id, className = "" }: { id: PillarId; className?: 
   } as const;
 
   switch (id) {
-    case "sites":
+    case "design":
       // Janela/interface emitindo sinais: presença que atrai
       return (
         <svg {...common}>
@@ -29,7 +29,7 @@ export function PillarGlyph({ id, className = "" }: { id: PillarId; className?: 
           <rect x="80" y="144" width="22" height="8" />
         </svg>
       );
-    case "whatsapp":
+    case "atendimento":
       // Conversa que vira agenda: balões e a grade de horários
       return (
         <svg {...common}>
@@ -53,27 +53,44 @@ export function PillarGlyph({ id, className = "" }: { id: PillarId; className?: 
           <line x1="124" y1="162" x2="182" y2="162" opacity="0.4" />
         </svg>
       );
-    case "lgpd":
-      // Camadas de proteção em volta de um núcleo: dados guardados
+    case "prototipo":
+      // Rascunho tracejado que vira tela pronta
       return (
         <svg {...common}>
           <circle cx="120" cy="120" r="104" opacity="0.25" strokeDasharray="2 6" />
-          {[78, 58, 38].map((h, i) => (
-            <rect
-              key={h}
-              x={120 - h}
-              y={120 - h}
-              width={h * 2}
-              height={h * 2}
-              transform="rotate(45 120 120)"
-              fill={i === 2 ? "var(--color-ink)" : "none"}
-              opacity={0.35 + i * 0.25}
-            />
-          ))}
-          <rect x="106" y="116" width="28" height="22" fill="var(--glyph-tone)" stroke="none" />
-          <path d="M111 116 v-8 a9 9 0 0 1 18 0 v8" />
-          <line x1="20" y1="120" x2="44" y2="120" opacity="0.5" strokeDasharray="2 5" />
-          <line x1="196" y1="120" x2="220" y2="120" opacity="0.5" strokeDasharray="2 5" />
+          <rect x="52" y="56" width="92" height="104" rx="3" opacity="0.6" strokeDasharray="4 6" />
+          <line x1="66" y1="76" x2="112" y2="76" opacity="0.5" strokeDasharray="4 6" />
+          <line x1="66" y1="92" x2="92" y2="92" opacity="0.5" strokeDasharray="4 6" />
+          <rect x="94" y="82" width="92" height="104" rx="3" fill="var(--color-ink)" />
+          <line x1="108" y1="102" x2="172" y2="102" />
+          <line x1="108" y1="116" x2="150" y2="116" opacity="0.6" />
+          <rect x="108" y="132" width="64" height="14" opacity="0.6" />
+          <rect x="108" y="156" width="36" height="14" fill="var(--glyph-tone)" stroke="none" />
+        </svg>
+      );
+    case "sistemas":
+      // Módulos ligados entre si, com um no centro
+      return (
+        <svg {...common}>
+          <circle cx="120" cy="120" r="104" opacity="0.25" strokeDasharray="2 6" />
+          <path d="M70 70 H170 V170 H70 Z M120 70 V170 M70 120 H170" opacity="0.5" />
+          {[70, 120, 170].flatMap((y) =>
+            [70, 120, 170].map((x) => {
+              const center = x === 120 && y === 120;
+              const s = center ? 18 : 12;
+              return (
+                <rect
+                  key={`${x}-${y}`}
+                  x={x - s}
+                  y={y - s}
+                  width={s * 2}
+                  height={s * 2}
+                  fill={center ? "var(--glyph-tone)" : "var(--color-ink)"}
+                  stroke={center ? "none" : "currentColor"}
+                />
+              );
+            }),
+          )}
         </svg>
       );
   }

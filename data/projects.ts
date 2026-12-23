@@ -1,15 +1,16 @@
+import type { PillarId } from "@/data/solutions";
+
 /**
- * Portfólio da Caora.
+ * Vitrine da Caora.
  *
  * REGRAS (não remova):
- * - Só publique projetos com autorização de divulgação: `published: true`.
- * - `role` e `credits` devem descrever com precisão a participação da Caora
- *   e da equipe. Nunca apresente um trabalho colaborativo como integralmente
- *   da Caora.
+ * - Todo projeto traz a etiqueta `kind`. Projeto próprio ou conceitual nunca
+ *   aparece como trabalho de cliente.
+ * - Só publique trabalho de cliente com autorização de divulgação.
  * - Não inclua métricas, clientes ou resultados que não possam ser comprovados.
- * - `images`: caminhos em /public/projetos/<slug>/... Enquanto estiver vazio,
- *   o site exibe uma composição gráfica abstrata (ProjectCover), que não
- *   simula telas do produto.
+ * - `url`: endereço público do projeto. Enquanto estiver vazio, o botão
+ *   "Abrir o projeto" não aparece.
+ * - `images`: telas reais, em /public/projetos/<slug>/. A primeira é a capa.
  */
 
 export type ProjectImage = {
@@ -22,99 +23,122 @@ export type ProjectImage = {
 export type Project = {
   slug: string;
   name: string;
-  category: string;
+  /** Etiqueta sempre visível no cartão e na página do projeto. */
+  kind: "Projeto próprio" | "Projeto conceitual, marca fictícia";
+  /** Serviço que o projeto mostra. */
+  service: PillarId;
   format: string;
+  /** Texto do cartão. */
   summary: string;
   context: string;
   problem: string;
   solution: string;
   highlights: string[];
-  /** Deixe vazio se ainda não for pertinente divulgar. */
-  technologies: string[];
-  /** Participação da Caora no projeto. */
+  /** O que a Caora fez no projeto. */
   role: string;
-  /** Créditos de equipe/instituição. Vazio = bloco de créditos não aparece. */
+  /** Créditos de outras pessoas ou instituições. Vazio = o bloco não aparece. */
   credits: string;
+  /** Endereço público, com https://. Vazio = sem botão. */
+  url: string;
+  /** PDF da ficha técnica em /public. Vazio = sem link. */
+  techSheet: string;
   images: ProjectImage[];
-  /** Números e fatos verificáveis (ex.: dados da loja de apps). Opcional. */
-  facts?: { label: string; value: string }[];
-  /** Links públicos do produto (loja, site). Opcional. */
-  links?: { label: string; href: string }[];
-  /** Arte temporária usada enquanto não há imagens reais. */
-  cover: "orbit" | "cells" | "grid";
   published: boolean;
 };
 
+const shot = (slug: string, n: number, alt: string): ProjectImage => ({
+  src: `/projetos/${slug}/${n}.webp`,
+  alt,
+  width: 1600,
+  height: 1000,
+});
+
 export const projects: Project[] = [
   {
-    slug: "cosmo",
-    name: "Cosmo",
-    category: "Plataforma educacional · IA aplicada",
-    format: "Plataforma web",
+    slug: "barro",
+    name: "Barro",
+    kind: "Projeto conceitual, marca fictícia",
+    service: "design",
+    format: "Identidade e site",
     summary:
-      "Plataforma educacional com recursos de recomendação e personalização da experiência de aprendizagem.",
-    context:
-      "Ambientes digitais de aprendizagem reúnem estudantes com ritmos, interesses e necessidades diferentes — mas costumam oferecer o mesmo percurso para todos.",
+      "Ateliê de cerâmica. O visitante molda a própria peça na tela e vê medidas, prazo e preço de exemplo.",
+    context: "Um ateliê fictício de cerâmica de torno, em que cada peça é feita por encomenda.",
     problem:
-      "Como tornar a experiência de aprendizagem mais relevante para cada estudante, ajudando-o a encontrar conteúdos adequados ao seu momento?",
+      "Como mostrar, em uma tela, o tamanho de uma peça e o tempo que ela leva para ficar pronta?",
     solution:
-      "Desenvolvimento de funcionalidades de recomendação e personalização de conteúdo, aplicando inteligência artificial para adaptar a experiência de aprendizagem a cada perfil.",
+      "A marca e o site foram criados juntos. O vaso do símbolo virou peça em 3D, a prateleira mostra todas na mesma escala e, na encomenda, a pessoa puxa os pontos do desenho até chegar à forma que quer.",
     highlights: [
-      "Sistemas de recomendação",
-      "Personalização de conteúdo",
-      "Inteligência artificial aplicada à educação",
-      "Funcionalidades para aprendizagem digital",
+      "Seis peças em 3D, na mesma escala",
+      "Encomenda moldada na tela",
+      "Medidas e prazo que acompanham o desenho",
+      "Uso completo pelo teclado",
     ],
-    technologies: [],
-    // TODO(confirmar): descrever o papel exato da Caora e da equipe.
-    role: "Desenvolvimento de funcionalidades de recomendação e personalização.",
-    // TODO(confirmar): preencher com os créditos reais da equipe/instituição.
+    role: "Identidade, peças em 3D, textos, design e código.",
     credits: "",
-    images: [],
-    cover: "orbit",
+    url: "",
+    techSheet: "/projetos/barro/ficha-tecnica.pdf",
+    images: [
+      shot("barro", 1, "Abertura do site da Barro, com o título Feito à mão, sem pressa ao lado de um vaso de barro com duas faixas claras."),
+      shot("barro", 2, "Prateleira com seis peças de cerâmica na mesma escala: vaso, vaso alto, moringa, tigela, copo e prato."),
+      shot("barro", 3, "Tela de encomenda com o desenho de um vaso, controles de altura, boca e bojo, e o resumo com capacidade, prazo e preço de exemplo."),
+    ],
     published: true,
   },
   {
-    slug: "histoclick",
-    name: "Histoclick",
-    category: "Aplicativo mobile · Educação em saúde",
-    format: "Aplicativo iPhone",
+    slug: "varanda",
+    name: "Varanda",
+    kind: "Projeto conceitual, marca fictícia",
+    service: "atendimento",
+    format: "Identidade, site e atendimento",
     summary:
-      "Atlas interativo de histopatologia bucal para estudantes de Odontologia, com lâminas reais e 35 patologias organizadas para estudo.",
-    context:
-      "Na patologia bucal, aprender é reconhecer: o estudante precisa ver muitas lâminas e saber exatamente para qual estrutura está olhando. Fora do laboratório, esse material costuma ficar espalhado em livros, apostilas e fotos soltas.",
-    problem:
-      "Como levar lâminas reais para o celular de um jeito que ensine, e não só mostre: que aponte cada estrutura, junte clínica e histopatologia e ajude o aluno a voltar ao conteúdo com frequência?",
+      "Clínica de odontologia. Um atendimento 24h de demonstração que marca consultas e mostra o que chega à recepção.",
+    context: "Uma clínica fictícia de odontologia que fecha às 18h, mas continua recebendo mensagens.",
+    problem: "Como mostrar o que o paciente vive de um lado da conversa e o que a equipe recebe do outro?",
     solution:
-      "Um atlas digital em que o estudante toca em um número ou região da lâmina e vê o nome da estrutura destacada, com zoom. Cada uma das 35 patologias tem abas de Clínica, Histopatologia, Lâminas em pequeno e grande aumento e Curiosidades, com busca, favoritos, histórico e lembretes de estudo.",
+      "O visitante escreve como paciente, marca um horário e vê a agenda e os recados da recepção mudarem. Na fachada, a luz acompanha a hora do dia. As respostas da demonstração são programadas, sem IA.",
     highlights: [
-      "Lâminas reais com estruturas marcadas ao toque",
-      "Zoom em pequeno e grande aumento",
-      "35 patologias em abas de Clínica, Histopatologia, Lâminas e Curiosidades",
-      "Busca por nome e navegação por categoria",
-      "Favoritos e acesso rápido aos últimos vistos",
-      "Lembretes de estudo com curiosidades, duas vezes por semana",
-      "Conteúdo com referências bibliográficas no app",
-      "Publicado na App Store, gratuito",
+      "Conversa que marca e remarca",
+      "Agenda e recados da equipe ao lado",
+      "Dúvida de saúde vai para uma pessoa",
+      "Nenhum dado sai do navegador",
     ],
-    technologies: [],
-    facts: [
-      { label: "Conteúdo", value: "35 patologias bucais" },
-      { label: "Plataforma", value: "iPhone (iOS 16.4+) e Mac com Apple Silicon" },
-      { label: "Preço", value: "Gratuito" },
-      { label: "Loja", value: "App Store · Educação" },
+    role: "Identidade, fachada em 3D, textos, design e código.",
+    credits: "",
+    url: "",
+    techSheet: "/projetos/varanda/ficha-tecnica.pdf",
+    images: [
+      shot("varanda", 1, "Abertura do site da Varanda à noite, com o título A luz fica acesa, uma parede de cobogós iluminada e o relógio em 21h14."),
+      shot("varanda", 2, "Conversa de demonstração em que uma paciente pede uma limpeza, ao lado da agenda da dentista."),
     ],
-    links: [
-      { label: "Ver na App Store", href: "https://apps.apple.com/br/app/histoclick-patologia-bucal/id6837033760" },
-      { label: "Site do Histoclick", href: "https://histoclick.com.br" },
+    published: true,
+  },
+  {
+    slug: "soneca",
+    name: "Soneca",
+    kind: "Projeto conceitual, marca fictícia",
+    service: "prototipo",
+    format: "Auditoria e app refeito",
+    summary:
+      "App de hotel para pets, antes e depois. As falhas da primeira versão e como ficaram na versão refeita.",
+    context: "Um app fictício de hotel para pets que já aceitava reservas, mas mostrava os dados de qualquer cliente.",
+    problem: "O que muda entre um app que funciona na tela de quem criou e um app pronto para outras pessoas?",
+    solution:
+      "Montamos as duas versões para este estudo e colocamos na primeira doze falhas comuns em protótipos. Depois refizemos o app e repetimos os mesmos testes. Quatro deles podem ser feitos na própria página.",
+    highlights: [
+      "Doze falhas testadas antes e depois",
+      "Telas redesenhadas para o celular",
+      "Cada cliente só vê as próprias reservas",
+      "Lista do que ainda falta fazer",
     ],
-    // TODO(confirmar): descrever o papel exato da Caora e da equipe.
-    role: "Desenvolvimento do produto digital e da experiência do aplicativo.",
-    // Fonte: página do app na App Store. TODO(confirmar): nomes da equipe de conteúdo.
-    credits:
-      "Publicado na App Store por Camila Pinheiro Ferreira. Conteúdo científico escrito por cirurgiões-dentistas, estudantes e professores doutores em patologia oral, com referências bibliográficas no aplicativo.",
-    images: [],
-    cover: "cells",
+    role: "As duas versões do app, auditoria, redesenho, correções e testes.",
+    credits: "",
+    url: "",
+    techSheet: "/projetos/soneca/ficha-tecnica.pdf",
+    images: [
+      shot("soneca", 1, "Página do Soneca com o título Funcionava. E estava aberto, e dois celulares com a primeira versão e a versão refeita do app."),
+      shot("soneca", 2, "Testes repetidos nas duas versões: a primeira mostra a reserva de outra pessoa, a refeita não mostra."),
+      shot("soneca", 3, "Lista com o que a auditoria encontrou, com o resultado de cada teste antes e depois."),
+    ],
     published: true,
   },
 ];

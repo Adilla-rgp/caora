@@ -5,15 +5,15 @@ export const principles = [
   },
   {
     title: "Bonito e sólido, no mesmo projeto",
-    text: "Cuidado visual para quem usa e engenharia para quem mantém: rápido, acessível, seguro e fácil de evoluir.",
+    text: "Cuidado visual para quem usa e engenharia para quem mantém, com o resultado dos testes na ficha técnica.",
   },
   {
     title: "Preço e prazo combinados antes",
     text: "Escopo, prazo e valor ficam por escrito antes de começar. Sem hora extra surpresa nem projeto que não termina.",
   },
   {
-    title: "Resultado que se mede",
-    text: "Definimos no início o que deve melhorar, como contatos, agendamentos ou faltas, e acompanhamos depois da entrega.",
+    title: "Privacidade antes da primeira tela",
+    text: "Quais dados pedir, onde guardar e quem pode abrir: isso se decide no começo do projeto.",
   },
 ];
 
@@ -36,8 +36,8 @@ export const processSteps: { index: string; title: string; badge?: string; text:
   },
   {
     index: "04",
-    title: "Medir e evoluir",
-    text: "Depois do lançamento, acompanhamos os números combinados e ajustamos o que for preciso.",
+    title: "Publicar e acompanhar",
+    text: "O projeto vai ao ar com a ficha técnica. Depois, acompanhamos os números combinados e ajustamos o que for preciso.",
   },
 ];
 
@@ -48,19 +48,19 @@ export const aboutFacts = [
     text: "Estúdio novo, com atenção direta a cada cliente.",
   },
   {
-    label: "Base",
-    text: "São Luís (MA), atendendo negócios de todo o Brasil.",
+    label: "Onde",
+    text: "Estúdio brasileiro, com atendimento à distância.",
   },
   {
-    label: "Foco",
-    text: "Negócios que atendem pessoas, com especialidade em clínicas e consultórios.",
+    label: "Entrega",
+    text: "Ficha técnica de 1 página em todo projeto digital.",
   },
 ];
 
 export const projectTypes = [
-  "Site",
-  "Atendimento com IA no WhatsApp",
-  "LGPD",
-  "Sou de uma clínica",
+  "Do protótipo ao produto",
+  "Design, identidade ou site",
+  "Sistema ou app sob medida",
+  "Atendimento personalizado 24h",
   "Ainda não sei",
 ];

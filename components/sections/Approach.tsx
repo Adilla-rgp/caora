@@ -9,7 +9,7 @@ export function Approach() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <SectionLabel index="04">Diferencial</SectionLabel>
+              <SectionLabel index="05">Diferencial</SectionLabel>
               <Reveal>
                 <h2 id="diferencial-title" className="display mt-8 text-[clamp(2.3rem,5vw,4.6rem)] text-paper">
                   <span className="text-mist">Não começamos pela tecnologia.</span>{" "}

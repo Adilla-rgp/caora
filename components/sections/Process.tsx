@@ -15,7 +15,7 @@ export function Process() {
   return (
     <section aria-labelledby="processo-title" className="on-paper bg-paper text-ink">
       <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
-        <SectionLabel index="05" tone="light">
+        <SectionLabel index="06" tone="light">
           Processo
         </SectionLabel>
         <Reveal>

@@ -14,13 +14,13 @@ npm run lint
 | O quê | Arquivo |
 | --- | --- |
 | Nome, URL, descrição, **e-mail, WhatsApp, redes sociais**, menu | `config/site.ts` |
-| Os 3 serviços, faixa de capacidades, públicos, "sob consulta" | `data/solutions.ts` |
+| Os 4 serviços e a lista "Para quem construímos" | `data/solutions.ts` |
 | Diferenciais, processo, fatos "Sobre", tipos de projeto | `data/content.ts` |
-| Página `/saude`: problemas, níveis, LGPD, FAQ, **preços** (`showPrices`) | `data/saude.ts` |
-| **Portfólio** (textos, créditos, imagens, publicação) | `data/projects.ts` |
+| Página `/saude`: problemas, níveis, privacidade, FAQ, **preços** (`showPrices`) | `data/saude.ts` |
+| **Vitrine** (textos, etiqueta, imagens, endereço público, publicação) | `data/projects.ts` |
 | Cores, fontes e tokens visuais | `app/globals.css` (`@theme`) |
 | Política de privacidade (`/privacidade`) e dados do responsável (`legal`) | `app/privacidade/page.tsx` + `config/site.ts` |
-| Seção "Academias e estúdios" da home e o mockup | `data/academias.ts` |
+| Seção "Ficha técnica" da home | `data/ficha.ts` |
 | Conversa da demonstração do WhatsApp em `/saude` | `data/saude.ts` (`demoChat`) |
 | Medição de visitas e eventos | `components/analytics/SiteAnalytics.tsx` |
 | Envio do formulário | `app/api/contact/route.ts` + variáveis de ambiente |
@@ -51,12 +51,16 @@ Copie `.env.example` para `.env.local` (e configure as mesmas variáveis na hosp
 Sem nenhuma das duas, a API responde `503 not_configured` e o formulário mostra um aviso —
 ele nunca exibe sucesso sem entrega real.
 
-## Portfólio
+## Vitrine
 
-- Projetos só aparecem com `published: true`.
-- Imagens reais: coloque em `public/projetos/<slug>/` e preencha `images` (a primeira vira capa).
-  Sem imagens, o site usa uma composição abstrata (`components/projects/ProjectCover.tsx`).
-- Confirme `role` e `credits` de cada projeto antes de publicar.
+Os projetos ficam em `data/projects.ts`.
+
+- `url`: endereço público do projeto (ex.: `https://barro.vercel.app`). Vazio, o botão
+  "Abrir o projeto" não aparece; a página com imagens e ficha técnica funciona do mesmo jeito.
+- `kind`: etiqueta sempre visível. Projeto próprio ou conceitual nunca aparece como de cliente.
+- `techSheet`: PDF em `public/projetos/<slug>/ficha-tecnica.pdf`. Para atualizar, troque o arquivo.
+- `images`: telas em `public/projetos/<slug>/`. A primeira é a capa.
+- Projetos só aparecem com `published: true`. Sem nenhum, a seção e o item do menu somem.
 
 ## Estrutura
 

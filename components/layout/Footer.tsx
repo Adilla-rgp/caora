@@ -35,6 +35,11 @@ export async function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link href="/saude" className="text-paper/85 transition-colors hover:text-lime">
+                  Atendimento para clínicas
+                </Link>
+              </li>
             </ul>
           </nav>
 

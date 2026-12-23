@@ -1,4 +1,4 @@
-export type PillarId = "sites" | "whatsapp" | "lgpd";
+export type PillarId = "prototipo" | "design" | "sistemas" | "atendimento";
 
 export type Pillar = {
   id: PillarId;
@@ -6,79 +6,79 @@ export type Pillar = {
   title: string;
   /** Linha curta exibida na lista de serviços. */
   kicker: string;
+  /** Serviço em destaque na lista. */
+  featured?: boolean;
   description: string;
   services: string[];
+  /** Página que aprofunda o serviço, quando existir. */
+  link?: { label: string; href: string };
   /** Cor de identidade do serviço (token CSS definido em globals.css). */
-  tone: "lime" | "lilac" | "sand";
+  tone: "lime" | "lilac" | "sand" | "cream";
 };
 
-/** Os três serviços da Caora, para qualquer negócio que atende pessoas. */
+/** As quatro frentes da Caora, para qualquer negócio. */
 export const pillars: Pillar[] = [
   {
-    id: "sites",
+    id: "prototipo",
     index: "01",
-    title: "Sites que trazem cliente",
-    kicker: "Site, landing page, agendamento online",
+    title: "Do protótipo ao produto",
+    kicker: "Para o que você criou com IA",
+    featured: true,
     description:
-      "Sites rápidos, bonitos e fáceis de encontrar, feitos para transformar visita em contato: uma mensagem no WhatsApp, um pedido de orçamento ou um horário marcado.",
+      "Você criou com IA e parou na hora de colocar no ar. A gente deixa pronto para as pessoas usarem.",
     services: [
-      "Site institucional",
-      "Landing page para campanhas",
-      "Agendamento online",
-      "SEO técnico e velocidade",
-      "Botão de WhatsApp e formulários",
-      "Hospedagem, domínio e manutenção",
+      "Auditoria do que já existe",
+      "Redesenho das telas",
+      "Correção de segurança",
+      "Publicação com ficha técnica",
     ],
     tone: "lime",
   },
   {
-    id: "whatsapp",
+    id: "design",
     index: "02",
-    title: "Atendimento com IA no WhatsApp",
-    kicker: "Recepção, agenda e lembretes",
-    description:
-      "Uma recepção que responde na hora, a qualquer horário: tira dúvidas, agenda, confirma e lembra consultas, e passa a conversa para uma pessoa quando precisa.",
+    title: "Design, identidade e sites",
+    kicker: "Marca, telas e site",
+    description: "A marca e o site nascem juntos, e cada página tem uma função clara.",
     services: [
-      "Respostas 24 horas",
-      "Agendamento e remarcação",
-      "Lembretes e confirmações",
-      "Passagem para atendimento humano",
-      "Integração com agenda e sistemas",
-      "Automações de rotina",
+      "Logo e sistema visual",
+      "Telas e interfaces",
+      "Site e página de campanha",
+      "Agendamento online",
     ],
     tone: "lilac",
   },
   {
-    id: "lgpd",
+    id: "sistemas",
     index: "03",
-    title: "LGPD na prática",
-    kicker: "Diagnóstico, adequação, manutenção",
-    description:
-      "Proteção de dados feita no sistema e na operação, não só no papel: descobrimos onde estão os dados, corrigimos o que expõe e mantemos tudo em dia.",
-    services: [
-      "Diagnóstico completo de dados e riscos",
-      "Política de privacidade e avisos",
-      "Controle de acesso nos sistemas",
-      "Registro de consentimentos",
-      "Treinamento da equipe",
-      "Revisão e manutenção mensal",
-    ],
+    title: "Sistemas e apps sob medida",
+    kicker: "Para a rotina do seu negócio",
+    description: "Para quando a planilha não dá mais conta e nenhum programa pronto serve.",
+    services: ["Sistemas internos", "Apps para celular", "Painéis e relatórios", "Integrações"],
     tone: "sand",
+  },
+  {
+    id: "atendimento",
+    index: "04",
+    title: "Atendimento personalizado 24h",
+    kicker: "Respostas, agenda e lembretes",
+    description:
+      "Uma IA responde no WhatsApp com o jeito do seu negócio e chama a equipe quando precisa.",
+    services: [
+      "Respostas a qualquer hora",
+      "Agendamento e remarcação",
+      "Lembrete e confirmação",
+      "Passagem para uma pessoa",
+    ],
+    link: { label: "Tem uma clínica? Veja como funciona", href: "/saude" },
+    tone: "cream",
   },
 ];
 
-/** Projetos fora do cardápio principal, feitos só sob consulta. */
-export const onRequest = "Apps, sistemas sob medida e dashboards";
-
-export type Audience = {
-  label: string;
-  /** Página dedicada à especialidade, quando existir. */
-  href?: string;
-  featured?: boolean;
-};
-
-export const audiences: Audience[] = [
-  { label: "Clínicas e consultórios", href: "/saude", featured: true },
-  { label: "Escolas e cursos" },
-  { label: "Pequenos negócios de serviço" },
+/** Situações em que a Caora ajuda (seção "Como pensamos"). */
+export const audiences = [
+  "Quem criou um app com IA e quer publicar",
+  "Quem precisa de marca e site",
+  "Quem já não cabe na planilha",
+  "Quem recebe mais mensagens do que consegue responder",
 ];

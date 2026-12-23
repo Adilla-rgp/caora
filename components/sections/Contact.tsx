@@ -17,7 +17,7 @@ export function Contact() {
       <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <SectionLabel index="07">Contato</SectionLabel>
+            <SectionLabel index="08">Contato</SectionLabel>
             <Reveal>
               <h2 id="contato-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
                 Conte o que você <span className="text-mist">precisa.</span>
@@ -25,8 +25,8 @@ export function Contact() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 max-w-[42ch] leading-relaxed text-mist">
-                Não precisa chegar com um escopo pronto. Conte o que incomoda no atendimento, no site
-                ou no cuidado com os dados. A partir daí, propomos um caminho com prazo e preço.
+                Não precisa chegar com um escopo pronto. Conte a ideia, o problema ou o que já
+                existe. A partir daí, propomos um caminho com prazo e preço.
               </p>
             </Reveal>
 

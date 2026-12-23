@@ -32,9 +32,9 @@ export type Tier = {
 };
 
 export const reception = {
-  title: "Recepção com IA no WhatsApp",
+  title: "Atendimento personalizado 24h",
   description:
-    "Uma recepção que responde na hora, tira dúvidas, agenda e lembra consultas, e chama a sua equipe quando o assunto pede uma pessoa.",
+    "Uma IA que responde no WhatsApp na hora, tira dúvidas, agenda e lembra consultas, e chama a sua equipe quando o assunto pede uma pessoa.",
   price: { setup: "R$ 2.900", monthly: "R$ 490/mês" },
   guarantee:
     "A mensalidade só começa a contar depois de 10 agendamentos feitos pela IA. Se ela não agendar, você não paga a mensalidade.",
@@ -72,34 +72,9 @@ export const reception = {
   ] satisfies Tier[],
 };
 
-export const lgpdSteps = [
-  {
-    index: "01",
-    name: "Diagnóstico completo",
-    tag: "Porta de entrada",
-    price: "R$ 990",
-    text: "Vai além do diagnóstico grátis de 1 página: mapeamos onde estão os dados dos pacientes, quem acessa e o que expõe a clínica. Você recebe um relatório com os riscos e o que corrigir primeiro.",
-  },
-  {
-    index: "02",
-    name: "Adequação",
-    tag: "Sob proposta",
-    price: null,
-    text: "Corrigimos no sistema e na rotina: acessos, senhas, consentimentos, aviso de privacidade, onde guardar exames e como a recepção usa o WhatsApp.",
-  },
-  {
-    index: "03",
-    name: "Manutenção mensal",
-    tag: "Sob proposta",
-    price: null,
-    text: "Revisão periódica, atualização de documentos, novos funcionários treinados e apoio quando um paciente pedir os próprios dados.",
-  },
-];
-
-export const combo = {
-  title: "As duas juntas",
-  text: "A recepção com IA já nasce adequada à LGPD: o que o paciente conta no WhatsApp é tratado como dado de saúde desde o primeiro dia. Uma proposta só, uma implantação só.",
-};
+/** Texto da seção "Privacidade desde o projeto". */
+export const clinicPrivacy =
+  "Dado de saúde é dado sensível pela LGPD. Por isso, antes de ligar o atendimento, definimos com a clínica quais dados a IA pode pedir, onde eles ficam e quem pode abrir. O que foi testado vai para a ficha técnica.";
 
 export const clinicFaq = [
   {
@@ -119,14 +94,14 @@ export const clinicFaq = [
     a: "Depois da implantação, a mensalidade só começa a ser cobrada quando a IA tiver feito 10 agendamentos reais. Até lá, você não paga a mensalidade.",
   },
   {
-    q: "Vocês substituem um advogado na LGPD?",
-    a: "Não. Cuidamos da parte técnica e operacional: sistemas, acessos, rotina e documentos de privacidade. Se a clínica tiver um advogado, trabalhamos junto com ele.",
+    q: "Vocês fazem a adequação da clínica à LGPD?",
+    a: "Cuidamos da privacidade no que a Caora constrói: dados pedidos, acessos e armazenamento. A adequação jurídica da clínica como um todo fica com um advogado, e podemos trabalhar junto com ele.",
   },
 ];
 
 /**
  * Conversa da demonstração animada (componente WhatsAppDemo).
- * Fictícia: mostra o que a recepção com IA faz e o que ela não faz.
+ * Fictícia: mostra o que o atendimento 24h faz e o que ele não faz.
  */
 export type DemoStep =
   | { from: "patient" | "ai"; text: string; time: string }

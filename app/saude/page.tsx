@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Check, Plus } from "lucide-react";
 import { getPrimaryContact, siteConfig } from "@/config/site";
-import { clinicFaq, clinicProblems, combo, lgpdSteps, reception, showPrices } from "@/data/saude";
+import { clinicFaq, clinicProblems, clinicPrivacy, reception, showPrices } from "@/data/saude";
 import { HeroField } from "@/components/sections/HeroField";
 import { WhatsAppDemo } from "@/components/sections/WhatsAppDemo";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -10,14 +10,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 const description =
-  "Recepção com IA no WhatsApp que responde 24 horas, agenda e lembra consultas, e adequação da clínica à LGPD feita no sistema e na rotina.";
+  "Atendimento no WhatsApp que responde 24 horas, agenda e lembra consultas, com os dados dos pacientes bem cuidados desde o projeto.";
 
 export const metadata: Metadata = {
-  title: "Recepção com IA no WhatsApp e LGPD para clínicas",
+  title: "Atendimento personalizado 24h para clínicas",
   description,
   alternates: { canonical: "/saude" },
   openGraph: {
-    title: "Caora para clínicas — WhatsApp 24 horas e LGPD em dia",
+    title: "Caora para clínicas — Atendimento personalizado 24h",
     description,
     url: "/saude",
   },
@@ -52,7 +52,7 @@ export default function SaudePage() {
         <div className="mx-auto max-w-[1400px] px-5 pt-32 pb-20 md:px-10 md:pt-44 md:pb-28">
           <p className="label-mono flex animate-fade items-center gap-2 text-mist [animation-delay:500ms]">
             <span aria-hidden className="size-1.5 bg-lime" />
-            Especialidade · Clínicas e consultórios
+            Atendimento personalizado 24h · Clínicas e consultórios
           </p>
           <h1
             id="saude-title"
@@ -60,18 +60,18 @@ export default function SaudePage() {
           >
             <span className="line-mask">
               <span style={{ animationDelay: "80ms" }}>
-                Sua clínica atendendo no WhatsApp{" "}
+                Sua clínica respondendo{" "}
                 <span className="serif-accent text-lime">24 horas,</span>
               </span>
             </span>
             <span className="line-mask">
-              <span style={{ animationDelay: "200ms" }}>e em dia com a LGPD.</span>
+              <span style={{ animationDelay: "200ms" }}>com os dados dos pacientes bem cuidados.</span>
             </span>
           </h1>
           <div className="mt-12 grid animate-fade gap-8 [animation-delay:650ms] md:grid-cols-12 md:items-end">
             <p className="max-w-[46ch] text-[1.05rem] leading-relaxed text-mist md:col-span-6 md:text-[1.15rem]">
-              Uma recepção com IA que responde, agenda e lembra consultas a qualquer hora, e a
-              proteção dos dados dos pacientes feita no sistema e na rotina da clínica.
+              Uma IA que responde no WhatsApp, agenda e lembra consultas a qualquer hora, e chama a
+              equipe quando o assunto pede uma pessoa.
             </p>
             <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center md:col-span-6 md:justify-end">
               <ButtonLink href={cta.href} external={cta.external}>
@@ -125,7 +125,7 @@ export default function SaudePage() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-6 max-w-[46ch] text-[1.1rem] leading-relaxed text-paper/85">
-                A recepção com IA responde na hora, oferece os horários livres, agenda e confirma na
+                O atendimento responde na hora, oferece os horários livres, agenda e confirma na
                 véspera. Quando a pergunta é clínica, ela não opina: passa a conversa para a sua equipe.
               </p>
             </Reveal>
@@ -149,7 +149,7 @@ export default function SaudePage() {
         </div>
       </section>
 
-      {/* Recepção com IA */}
+      {/* Atendimento 24h */}
       <section id="pacotes" aria-labelledby="recepcao-title" className="bg-ink">
         <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
@@ -212,70 +212,21 @@ export default function SaudePage() {
         </div>
       </section>
 
-      {/* LGPD */}
-      <section aria-labelledby="lgpd-title" className="on-paper bg-paper text-ink">
-        <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
-          <div className="grid gap-8 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-7">
-              <SectionLabel index="04" tone="light">
-                Proteção de dados
-              </SectionLabel>
-              <Reveal>
-                <h2 id="lgpd-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)]">
-                  Clínica em dia com a <span className="text-slate">LGPD.</span>
-                </h2>
-              </Reveal>
-            </div>
-            <Reveal className="md:col-span-5" delay={0.1}>
-              <p className="max-w-[44ch] leading-relaxed text-slate">
-                Adequação feita no sistema e na rotina da recepção, não só em documento. Começa por
-                um diagnóstico completo, com preço fechado.
-              </p>
-            </Reveal>
-          </div>
-
-          <ol className="mt-14 md:mt-20">
-            {lgpdSteps.map((s, i) => (
-              <Reveal
-                as="li"
-                key={s.name}
-                delay={i * 0.06}
-                className="grid gap-4 border-t border-ink/15 py-8 last:border-b md:grid-cols-12 md:gap-8 md:py-10"
-              >
-                <span className="label-mono text-slate md:col-span-1">{s.index}</span>
-                <div className="md:col-span-4">
-                  <h3 className="font-display text-[1.8rem] leading-none font-semibold tracking-[-0.035em] md:text-[2.2rem]">
-                    {s.name}
-                  </h3>
-                  <p className="label-mono mt-3 text-slate">
-                    {showPrices && s.price ? `${s.tag} · ${s.price}` : s.price ? `${s.tag} · Sob proposta` : s.tag}
-                  </p>
-                </div>
-                <p className="max-w-[52ch] leading-relaxed md:col-span-7">{s.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Combo */}
-      <section aria-labelledby="combo-title" className="relative overflow-hidden bg-ink-2">
-                <div className="relative mx-auto grid max-w-[1400px] gap-10 px-5 py-24 md:grid-cols-12 md:items-end md:px-10 md:py-32">
+      {/* Privacidade */}
+      <section aria-labelledby="privacidade-title" className="on-paper bg-paper text-ink">
+        <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-24 md:grid-cols-12 md:items-end md:px-10 md:py-32">
           <div className="md:col-span-7">
-            <SectionLabel index="05">Combo</SectionLabel>
+            <SectionLabel index="04" tone="light">
+              Dados dos pacientes
+            </SectionLabel>
             <Reveal>
-              <h2 id="combo-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
-                {combo.title} <span className="text-mist">funcionam melhor.</span>
+              <h2 id="privacidade-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)]">
+                Privacidade desde <span className="text-slate">o projeto.</span>
               </h2>
             </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 max-w-[48ch] text-[1.1rem] leading-relaxed text-paper/85">{combo.text}</p>
-            </Reveal>
           </div>
-          <Reveal className="md:col-span-5 md:flex md:justify-end" delay={0.15}>
-            <ButtonLink href={cta.href} external={cta.external}>
-              {cta.isWhatsApp ? "Pedir proposta no WhatsApp" : "Pedir proposta"}
-            </ButtonLink>
+          <Reveal className="md:col-span-5" delay={0.1}>
+            <p className="max-w-[48ch] text-[1.1rem] leading-relaxed">{clinicPrivacy}</p>
           </Reveal>
         </div>
       </section>
@@ -284,7 +235,7 @@ export default function SaudePage() {
       <section aria-labelledby="faq-title" className="bg-ink">
         <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <SectionLabel index="06">Perguntas</SectionLabel>
+            <SectionLabel index="05">Perguntas</SectionLabel>
             <Reveal>
               <h2 id="faq-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
                 O que as clínicas <span className="text-mist">perguntam.</span>
