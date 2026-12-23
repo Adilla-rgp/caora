@@ -69,13 +69,13 @@ export function Header() {
           solid
             ? "bg-ink/92 pr-2 pl-5 shadow-[0_0_0_1px_rgb(255_255_255/0.07)] backdrop-blur-xl md:pl-6"
             : "bg-transparent px-2 md:px-5"
-        } ${onLight ? "text-ink" : "text-paper"}`}
+        } ${onLight ? "text-ink [html[data-por-dentro]_&]:text-paper [html[data-por-dentro]_&]:delay-600" : "text-paper"}`}
       >
         <Link href="/#inicio" aria-label="Caora — página inicial" onClick={() => setOpen(false)}>
           <Wordmark />
         </Link>
 
-        <nav aria-label="Principal" className="ml-auto hidden lg:-mr-3.5 lg:block">
+        <nav aria-label="Principal" className="ml-auto hidden transition-colors duration-200 lg:-mr-3.5 lg:block [html[data-por-dentro]_&]:text-paper [html[data-por-dentro]_&]:delay-300">
           <ul className="flex items-center gap-1">
             {siteConfig.nav.map((item) => {
               const id = item.href.split("#")[1];
@@ -86,7 +86,7 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive ? "true" : undefined}
                     className={`relative rounded-full px-3.5 py-2 text-[0.9rem] transition-colors duration-300 ${
-                      onLight ? "text-ink hover:text-ink-3" : isActive ? "text-paper" : "text-paper/80 hover:text-paper"
+                      onLight ? "hover:opacity-70" : isActive ? "text-paper" : "text-paper/80 hover:text-paper"
                     }`}
                   >
                     {item.label}
