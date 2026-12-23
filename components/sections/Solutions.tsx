@@ -40,8 +40,8 @@ export function Solutions() {
           <div className="md:col-span-8">
             <SectionLabel index="02">Serviços</SectionLabel>
             <Reveal>
-              <h2 id="solucoes-title" className="display mt-8 text-[clamp(2.8rem,8vw,7.5rem)] text-paper">
-                O que se vê <span className="text-mist">e o que sustenta.</span>
+              <h2 id="solucoes-title" className="title-lg mt-8 text-paper">
+                O que se vê <span className="serif-accent inline-block text-mist">e o que sustenta.</span>
               </h2>
             </Reveal>
           </div>

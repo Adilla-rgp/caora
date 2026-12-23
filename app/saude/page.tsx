@@ -90,13 +90,13 @@ export default function SaudePage() {
 
       {/* Problemas */}
       <section aria-labelledby="problemas-title" className="on-paper bg-paper text-ink">
-        <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
           <SectionLabel index="01" tone="light">
             O que trava a clínica
           </SectionLabel>
           <Reveal>
-            <h2 id="problemas-title" className="display mt-8 max-w-[18ch] text-[clamp(2.2rem,5.4vw,4.8rem)]">
-              Três problemas que custam <span className="text-slate">pacientes.</span>
+            <h2 id="problemas-title" className="title-md mt-8 max-w-[18ch]">
+              Três problemas que custam <span className="serif-accent text-slate">pacientes.</span>
             </h2>
           </Reveal>
           <ol className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3 md:gap-8">
@@ -115,12 +115,12 @@ export default function SaudePage() {
 
       {/* Demonstração */}
       <section aria-labelledby="demo-title" className="relative overflow-hidden bg-ink-2">
-        <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="mx-auto grid max-w-[1400px] gap-14 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-6">
             <SectionLabel index="02">Veja funcionando</SectionLabel>
             <Reveal>
-              <h2 id="demo-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
-                <span className="text-mist">21h, quinta-feira.</span> Consulta marcada.
+              <h2 id="demo-title" className="title-md mt-8 text-paper">
+                21h, quinta-feira. <span className="serif-accent text-mist">Consulta marcada.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
@@ -151,12 +151,12 @@ export default function SaudePage() {
 
       {/* Atendimento 24h */}
       <section id="pacotes" aria-labelledby="recepcao-title" className="bg-ink">
-        <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
           <div className="grid gap-8 md:grid-cols-12 md:items-end">
             <div className="md:col-span-7">
               <SectionLabel index="03">Atendimento</SectionLabel>
               <Reveal>
-                <h2 id="recepcao-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)] text-paper">
+                <h2 id="recepcao-title" className="title-md mt-8 text-paper">
                   {reception.title}
                 </h2>
               </Reveal>
@@ -214,14 +214,14 @@ export default function SaudePage() {
 
       {/* Privacidade */}
       <section aria-labelledby="privacidade-title" className="on-paper bg-paper text-ink">
-        <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-24 md:grid-cols-12 md:items-end md:px-10 md:py-32">
+        <div className="mx-auto grid max-w-[1400px] gap-8 px-5 py-24 md:grid-cols-12 md:items-end md:px-10 md:py-36">
           <div className="md:col-span-7">
             <SectionLabel index="04" tone="light">
               Dados dos pacientes
             </SectionLabel>
             <Reveal>
-              <h2 id="privacidade-title" className="display mt-8 text-[clamp(2.2rem,5.4vw,4.8rem)]">
-                Privacidade desde <span className="text-slate">o projeto.</span>
+              <h2 id="privacidade-title" className="title-md mt-8">
+                Privacidade desde <span className="serif-accent text-slate">o projeto.</span>
               </h2>
             </Reveal>
           </div>
@@ -233,12 +233,12 @@ export default function SaudePage() {
 
       {/* FAQ */}
       <section aria-labelledby="faq-title" className="bg-ink">
-        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-10">
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 md:px-10 md:py-36 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <SectionLabel index="05">Perguntas</SectionLabel>
             <Reveal>
-              <h2 id="faq-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
-                O que as clínicas <span className="text-mist">perguntam.</span>
+              <h2 id="faq-title" className="title-md mt-8 text-paper">
+                O que as clínicas <span className="serif-accent text-mist">perguntam.</span>
               </h2>
             </Reveal>
           </div>

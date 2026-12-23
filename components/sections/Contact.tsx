@@ -14,13 +14,13 @@ export function Contact() {
 
   return (
     <section id="contato" aria-labelledby="contato-title" className="bg-ink">
-      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <SectionLabel index="08">Contato</SectionLabel>
             <Reveal>
-              <h2 id="contato-title" className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)] text-paper">
-                Conte o que você <span className="text-mist">precisa.</span>
+              <h2 id="contato-title" className="title-md mt-8 text-paper">
+                Conte o que você <span className="serif-accent text-mist">precisa.</span>
               </h2>
             </Reveal>
             <Reveal delay={0.1}>

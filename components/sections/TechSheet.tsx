@@ -12,7 +12,7 @@ export function TechSheet() {
             Ficha técnica
           </SectionLabel>
           <Reveal>
-            <h2 id="ficha-title" className="display mt-8 text-[clamp(2.8rem,7vw,6.5rem)]">
+            <h2 id="ficha-title" className="title-lg mt-8">
               {techSheet.title}
             </h2>
           </Reveal>
@@ -21,7 +21,7 @@ export function TechSheet() {
           </Reveal>
         </div>
 
-        <Reveal className="bg-paper p-6 sm:p-10 lg:col-span-7" delay={0.1}>
+        <Reveal className="rounded-[4px] bg-paper p-6 sm:p-10 lg:col-span-7" delay={0.1}>
           <div className="flex items-center justify-between gap-6 border-b border-ink pb-6">
             <p className="font-display text-[1.7rem] leading-none font-semibold tracking-[-0.035em] md:text-[2.2rem]">
               O que testamos

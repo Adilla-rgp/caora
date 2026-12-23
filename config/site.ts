@@ -23,7 +23,7 @@ export const siteConfig = {
 
   contact: {
     /** E-mail comercial público. Ex.: "contato@caora.com.br" */
-    email: "",
+    email: "caorastudio@gmail.com",
     whatsapp: {
       /** Número no formato internacional, apenas dígitos. Ex.: "5511999999999" */
       number: "5598983494118",
@@ -40,13 +40,13 @@ export const siteConfig = {
    */
   legal: {
     /** Razão social ou nome do responsável. Ex.: "Caora Tecnologia Ltda." */
-    controller: "",
+    controller: "Ádilla",
     /** CNPJ (ou deixe vazio). Ex.: "00.000.000/0001-00" */
     cnpj: "",
     /** E-mail para pedidos de titulares (LGPD). Vazio = usa contact.email. */
     privacyEmail: "",
     /** Data da última revisão da política (texto livre). */
-    privacyUpdatedAt: "12 de dezembro de 2026",
+    privacyUpdatedAt: "23 de dezembro de 2026",
   },
 
   /** Redes sociais — adicione somente perfis reais. Itens sem URL não são exibidos. */

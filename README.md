@@ -56,10 +56,12 @@ ele nunca exibe sucesso sem entrega real.
 Os projetos ficam em `data/projects.ts`.
 
 - `url`: endereço público do projeto (ex.: `https://barro.vercel.app`). Vazio, o botão
-  "Abrir o projeto" não aparece; a página com imagens e ficha técnica funciona do mesmo jeito.
+  "Abrir o site" não aparece; o estudo de caso funciona do mesmo jeito.
 - `kind`: etiqueta sempre visível. Projeto próprio ou conceitual nunca aparece como de cliente.
 - `techSheet`: PDF em `public/projetos/<slug>/ficha-tecnica.pdf`. Para atualizar, troque o arquivo.
-- `images`: telas em `public/projetos/<slug>/`. A primeira é a capa.
+- `page`: a página inteira do projeto (rola dentro da moldura no cartão). `phones`: telas de celular.
+- `chapters`: partes do estudo de caso, com clipe (MP4 sem som), imagem ou tira de imagens.
+- `facts`: só números que estão na ficha técnica.
 - Projetos só aparecem com `published: true`. Sem nenhum, a seção e o item do menu somem.
 
 ## Estrutura
@@ -68,7 +70,7 @@ Os projetos ficam em `data/projects.ts`.
 app/                 rotas, layout, SEO (sitemap, robots, OG image, ícone), API de contato
 components/layout    Header, Footer
 components/sections  seções da home
-components/projects  cards, capas e mídia de projetos
+components/projects  painéis da vitrine, telas e clipes dos projetos
 components/graphics  glifos dos pilares
 components/ui        botões, reveal, marquee, wordmark
 config/  data/  lib/

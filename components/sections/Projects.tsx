@@ -1,12 +1,11 @@
 import { publishedProjects } from "@/data/projects";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ProjectPanel } from "@/components/projects/ProjectPanel";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
 export function Projects() {
-  const [first, ...rest] = publishedProjects;
-  if (!first) return null;
+  if (publishedProjects.length === 0) return null;
 
   return (
     <section id="projetos" aria-labelledby="projetos-title" className="on-paper bg-paper text-ink">
@@ -17,8 +16,8 @@ export function Projects() {
               Vitrine
             </SectionLabel>
             <Reveal>
-              <h2 id="projetos-title" className="display mt-8 text-[clamp(2.4rem,6.4vw,6rem)]">
-                O que a gente faz, <span className="text-slate">para ver de perto.</span>
+              <h2 id="projetos-title" className="title-lg mt-8">
+                O que a gente faz, <span className="serif-accent text-slate">para ver de perto.</span>
               </h2>
             </Reveal>
           </div>
@@ -30,13 +29,10 @@ export function Projects() {
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-16 md:mt-24 md:grid-cols-2 md:gap-x-10 md:gap-y-24">
-          <Reveal className="md:col-span-2">
-            <ProjectCard project={first} sizes="(min-width: 1400px) 1320px, 100vw" />
-          </Reveal>
-          {rest.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 0.1}>
-              <ProjectCard project={p} />
+        <div className="mt-14 grid gap-6 md:mt-20 md:gap-10">
+          {publishedProjects.map((p, i) => (
+            <Reveal key={p.slug}>
+              <ProjectPanel project={p} flip={i % 2 === 1} />
             </Reveal>
           ))}
         </div>

@@ -33,7 +33,7 @@ export function Intro() {
 
         <div className="mt-10 grid gap-14 md:mt-14 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-7">
-            <h2 id="intro-title" className="display text-[clamp(2.4rem,6vw,5.4rem)]">
+            <h2 id="intro-title" className="title-lg">
               Bom gosto e rigor técnico.
               <br />
               <span className="serif-accent text-slate">No mesmo projeto.</span>

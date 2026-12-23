@@ -8,8 +8,8 @@ export function About() {
             <div className="relative mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
         <SectionLabel index="07">Sobre a Caora</SectionLabel>
         <Reveal>
-          <h2 id="sobre-title" className="display mt-8 max-w-[20ch] text-[clamp(2.3rem,5.6vw,5.2rem)] text-paper">
-            Um estúdio brasileiro, <span className="text-mist">técnico e com bom gosto.</span>
+          <h2 id="sobre-title" className="title-lg mt-8 max-w-[20ch] text-paper">
+            Um estúdio brasileiro, <span className="serif-accent text-mist">técnico e com bom gosto.</span>
           </h2>
         </Reveal>
 
