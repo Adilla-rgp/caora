@@ -39,16 +39,19 @@ estruturados. Os CTAs do conteúdo de `/saude` abrem a conversa com `contact.wha
 2. Medição: no painel da Vercel, ative **Analytics** no projeto. Ela conta visitas sem
    cookies. Os eventos `whatsapp_click` e `form_submit` só aparecem em plano que inclua
    eventos personalizados.
-3. Formulário: configure Resend ou webhook (abaixo) e faça um envio real de teste.
+3. Formulário: configure Resend, webhook ou os dois (abaixo) e faça um envio real de teste.
 
 ## Formulário de contato
 
 Copie `.env.example` para `.env.local` (e configure as mesmas variáveis na hospedagem):
 
 - **Resend (e-mail):** `RESEND_API_KEY`, `CONTACT_TO_EMAIL` e `CONTACT_FROM_EMAIL` (domínio verificado).
-- **ou Webhook:** `CONTACT_WEBHOOK_URL` (Make, Zapier, n8n, Slack, Formspree…).
+- **Webhook:** `CONTACT_WEBHOOK_URL` e, se o destino pedir, `CONTACT_WEBHOOK_TOKEN`. Com o endereço
+  `/api/leads` do Studio OS, cada mensagem vira um lead no sistema.
 
-Sem nenhuma das duas, a API responde `503 not_configured` e o formulário mostra um aviso —
+Com os dois configurados, a mensagem vai para ambos. Basta um receber para o envio dar certo.
+
+Sem nenhum dos dois, a API responde `503 not_configured` e o formulário mostra um aviso —
 ele nunca exibe sucesso sem entrega real.
 
 ## Vitrine

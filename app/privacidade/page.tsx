@@ -91,6 +91,7 @@ export default function PrivacidadePage() {
             <ul>
               <li>Vercel: hospedagem do site e medição de visitas sem cookies.</li>
               <li>Serviço de entrega das mensagens do formulário para a nossa caixa de e-mail.</li>
+              <li>Supabase: banco de dados do nosso sistema interno, onde registramos seu contato para responder.</li>
               <li>WhatsApp (Meta), quando você escolhe conversar por lá.</li>
             </ul>
             <p>
