@@ -46,7 +46,7 @@ export const siteConfig = {
     /** E-mail para pedidos de titulares (LGPD). Vazio = usa contact.email. */
     privacyEmail: "",
     /** Data da última revisão da política (texto livre). */
-    privacyUpdatedAt: "23 de dezembro de 2026",
+    privacyUpdatedAt: "26 de dezembro de 2026",
   },
 
   /** Redes sociais — adicione somente perfis reais. Itens sem URL não são exibidos. */
